@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Extension SDK must be <= the Command Palette host SDK (host = 0.13.261020004 as of PowerToys 0.102 / CmdPal 0.13.12934.0, NuGet max stable = 0.12.x). -->
+    <!-- Extension SDK must be <= the Command Palette host SDK (host = 0.14.261221001 as of PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0; NuGet max stable is still 0.12.x). -->
     <PackageVersion Include="Microsoft.CommandPalette.Extensions" Version="0.12.260812002" />
     <PackageVersion Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
     <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4188" />
@@ -21,5 +21,4 @@
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
   </ItemGroup>
 </Project>
-
 

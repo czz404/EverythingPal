@@ -12,6 +12,25 @@
 >   `docs/store/listing.md`（商店文案）、`docs/store/certification-notes.md`（审核备注）、
 >   `docs/research/platform-and-store-research.md`（CmdPal API + Store 规则的实证研究）。
 
+## 2026-12-28 最新状态（PowerToys 0.103 兼容性复核）
+
+- **本机 PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0（host ABI 0.14.261221001）**：
+  Store 版 **1.0.3.0** 在新宿主上正常加载（宿主日志 `Started extension EverythingPal…1.0.3.0… in 440 ms` /
+  `Loaded 2 command(s) and 0 band(s) … in 104 ms`，无 EverythingPal 相关 Error/Exception）；
+  直接运行已安装 Store 包的 `EverythingPal.exe --search-test readme` 返回 `status: Ok`。
+- **0.14 宿主 ABI 相对 0.12 SDK 纯增量**：新增 `IFallbackQueryArgs` / `IFallbackCommandInvocationArgs` /
+  `IFallbackCommandResult` / `IFallbackQueryHandler` / `IFallbackCommandItem3` / `HostMatchKind`
+  （以及 0.102 已有的 `IDetails2` / `IFormContent2`），无删除/改名；NuGet SDK 最新仍为
+  **0.12.260812002**（无 0.13/0.14 包）→ **无需更新插件、无需重编译/重打包、无需重新提交 Store**。
+- **值得跟进的增强（非 0.103 强制、当前被 SDK 阻塞）**：0.103 新增并在宿主启用了 **fallback v2**
+  （#51786 API、#52092 宿主分区渲染、#52096/#52097 内置文件搜索等已使用）：结果型 fallback
+  作为首页独立分区，支持异步进度/取消/`LoadMore`、按 fallback 配置单次显示数量。
+  本插件目前仍是 v1“N 行 FallbackCommandItem + UpdateQuery + 50ms/200ms 预算 + 状态行 Title=query”模型，
+  在 0.103 上仍受支持；等 NuGet 发布 0.14 SDK 后，建议评估迁移为单个 `FallbackResultsItem` 分区。
+  需同时设计旧宿主（PowerToys 0.102 / CmdPal 0.13）兼容与 fallback 设置 Id 迁移。
+- 评估报告：`docs/research/powertoys-0.103-assessment.md`（含 ABI 差异、逐 PR 影响、fallback v2 价值/阻塞、
+  本机验证与未做 GUI 实测的说明）；`Directory.Packages.props` 的宿主 ABI 注释已同步为 `0.14.261221001`。
+
 ## 2026-11-20 最新状态（覆盖下方旧记录）
 
 - **1.0.3.0 已发布并校验**：
@@ -152,7 +171,7 @@ pwsh -File scripts\capture-screenshots.ps1 -Mode home -Queries Sample -SelectFir
 
 ## 环境 / 沙箱怪癖（本机）
 
-- Windows 11 26H1 build 28000.3231 (x64)；PowerToys 0.102.2933.0 / CmdPal 0.13.12934.0（host ABI 0.13.261020004）；
+- Windows 11 26H1 build 28000.3231 (x64)；PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0（host ABI 0.14.261221001）；
   SDK 引用 `Microsoft.CommandPalette.Extensions` 0.12.260812002（NuGet 最新稳定，和 host ABI 兼容）。
 - PATH 里要手动前置 `C:\Program Files\dotnet`、`C:\Program Files\GitHub CLI`（DSH 继承的是安装前 PATH）。
 - DSH 沙箱：**从 workspace 路径直接跑发布产物时 es.exe 会 `Error 5: Failed to create output file`**
@@ -194,7 +213,6 @@ scripts/capture-screenshots.ps1    自动截 CmdPal 窗口（商店截图，≥1
 scripts/generate-icons.py          多 scale 图标生成（Pillow）
 docs/store/                        商店材料；docs/qa/ QA 报告；docs/research/ 平台研究
 ```
-
 
 
 
