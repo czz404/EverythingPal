@@ -1,7 +1,7 @@
 # HANDOVER — EverythingPal（已上架 Microsoft Store）
 
 > 给下一个 session 的交接。工作区：`C:\src\EverythingPal`
-> 先读本文件 + `README.md`；`git status` 当前应干净（本 session 末尾会提交）。
+> 先读本文件和 `README.md`，再用 `git status` 确认工作区状态。
 >
 > **状态：已发布到 Microsoft Store；Store live 1.0.3.0（2026-11-20 发布）**
 > - Store 页面：<https://apps.microsoft.com/detail/9NFD76MCDRJZ>
@@ -14,22 +14,12 @@
 
 ## 2026-12-28 最新状态（PowerToys 0.103 兼容性复核）
 
-- **本机 PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0（host ABI 0.14.261221001）**：
-  Store 版 **1.0.3.0** 在新宿主上正常加载（宿主日志 `Started extension EverythingPal…1.0.3.0… in 440 ms` /
-  `Loaded 2 command(s) and 0 band(s) … in 104 ms`，无 EverythingPal 相关 Error/Exception）；
-  直接运行已安装 Store 包的 `EverythingPal.exe --search-test readme` 返回 `status: Ok`。
-- **0.14 宿主 ABI 相对 0.12 SDK 纯增量**：新增 `IFallbackQueryArgs` / `IFallbackCommandInvocationArgs` /
-  `IFallbackCommandResult` / `IFallbackQueryHandler` / `IFallbackCommandItem3` / `HostMatchKind`
-  （以及 0.102 已有的 `IDetails2` / `IFormContent2`），无删除/改名；NuGet SDK 最新仍为
-  **0.12.260812002**（无 0.13/0.14 包）→ **无需更新插件、无需重编译/重打包、无需重新提交 Store**。
-- **值得跟进的增强（非 0.103 强制、当前被 SDK 阻塞）**：0.103 新增并在宿主启用了 **fallback v2**
-  （#51786 API、#52092 宿主分区渲染、#52096/#52097 内置文件搜索等已使用）：结果型 fallback
-  作为首页独立分区，支持异步进度/取消/`LoadMore`、按 fallback 配置单次显示数量。
-  本插件目前仍是 v1“N 行 FallbackCommandItem + UpdateQuery + 50ms/200ms 预算 + 状态行 Title=query”模型，
-  在 0.103 上仍受支持；等 NuGet 发布 0.14 SDK 后，建议评估迁移为单个 `FallbackResultsItem` 分区。
-  需同时设计旧宿主（PowerToys 0.102 / CmdPal 0.13）兼容与 fallback 设置 Id 迁移。
-- 评估报告：`docs/research/powertoys-0.103-assessment.md`（含 ABI 差异、逐 PR 影响、fallback v2 价值/阻塞、
-  本机验证与未做 GUI 实测的说明）；`Directory.Packages.props` 的宿主 ABI 注释已同步为 `0.14.261221001`。
+- **无需紧急重发 Store 1.0.3.0**。本机 PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0 x64（ABI `0.14.261221001`）已正常加载。无头搜索 `readme` 返回 20 条，首页输入 `EverythingPal.Core` 选中回退行按 Enter，完整页保留查询并显示 50 条匹配。
+- **已修复（源码，尚未打包/发布）回退行设置 ID**：Store 1.0.3.0 跨进程读取 `IFallbackCommandItem2` 返回 `E_NOINTERFACE`，宿主设置页实测使用共享动作 ID 或生成值；开发包中的 `.0` 等键不能代表 Store 包。`EverythingPalCommandsProvider` 现已显式实现 `ICommandProvider2.GetApiExtensionStubs()`，在基类返回值后追加仅实现 `IFallbackCommandItem2` 的 `FallbackIdStub`（SDK 0.12 已有接口，无需升级依赖）。隔离 COM 对照中三行均恢复 `.0/.1/.2`；进程内探测示例数 2、默认行 `.Id = czz404.everythingpal.fallback.0`。发版前验证已打包版本的逐行开关、全局显示、排序与旧设置衔接。
+- **已修复（源码，尚未打包/发布）冷启动首次零匹配提示**：根因是宿主只在同步 `UpdateQuery` 返回时看到 `Title` 变化才刷新首页，而本插件只异步改标题，且空标题 fallback 行被过滤；200 ms 阈值仅用于调度慢调用，不是结果有效期。现在 `OnUpdateQuery` 同步给所有行写 pending 标题（`query…`），异步结果/状态再更新同一行；去掉异步路径开头的 `ClearAll`；多行结果不足时调用 `RaiseItemsChanged()` 移除多余空行。Release 构建 0 警告 0 错误；需用 1.0.4 打包版实测冷启动粘贴首个查询（零匹配/有匹配）、快速删改与多行 1/3/5 行。
+- **fallback v2 待 SDK 支持后评估**。NuGet 最高 `0.12.260812002`。0.14 宿主保留 0.12 的 76 个类型，新增 8 个。v2 分区位于全局结果之后，应先评估原先参与全局排序的用户体验、完整快照分页和 0.102 兼容。
+- **下一步：打包 1.0.4 稳定性升级**（源码已含两项修复；尚未改版本号/打包/部署/提交 Store；Core 标准 VSTest 仍受本机 `Win32Exception(5)` 限制，本轮改动前 163/163 已由进程内 runner 通过）。
+- 详见 [0.103 评估报告](docs/research/powertoys-0.103-assessment.md)，含真实界面验证、隔离对照、根因与限制。
 
 ## 2026-11-20 最新状态（覆盖下方旧记录）
 
@@ -72,8 +62,8 @@
     `<Properties><PublisherDisplayName>` 改为 `EverythingPal`（CmdPal 的 About 卡只读这个字段；
     `Identity/@Publisher` 不显示）。
   - **回退命令三行可辨认**：每行 `DisplayTitle` 为「Everything 搜索（第 N 行）」；三行=三个
-    `FallbackCommandItem`（CmdPal 的 fallback 模型就是一行一个命令，没有多行 API）。主页 fallback
-    延迟改为 50 ms（宿主对 inline fallback 有约 200 ms 预算），并先写 Title 再异步升级图标。
+    `FallbackCommandItem`（v1 每个回退命令对应一行）。主页 fallback
+    去抖时间改为 50 ms，并先写 Title 再异步升级图标。
   - **无参启动诊断对话框**（`Ui/LaunchDialog.cs`，Win32 MessageBox）：开始菜单点开不再“死掉”，
     显示 PowerToys/Everything/es.exe 检测结果、版本、日志路径，可一键打开 Command Palette。
   - **智能匹配（1.0.1.0）**：单 token 查询自动加 `nocase:ignorews:`，`term1` 可匹配 `Term 1`；失败回退原查询；排序忽略空白；高级 Everything 语法原样传递。\n  - **Core 正确性**：空结果不再显示空白列表（`SearchOutcomeMapper`）；盘符根 `D:` 有标题；
@@ -213,7 +203,6 @@ scripts/capture-screenshots.ps1    自动截 CmdPal 窗口（商店截图，≥1
 scripts/generate-icons.py          多 scale 图标生成（Pillow）
 docs/store/                        商店材料；docs/qa/ QA 报告；docs/research/ 平台研究
 ```
-
 
 
 
