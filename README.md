@@ -20,6 +20,16 @@ By default, EverythingPal shows one row. Press Enter on it to open the file or f
 
 With Everything 1.5, `pinyin-jian:nhsj` finds Chinese file names such as `你好世界测试.txt` by their initials. Use `pinyin-quan:nihaoshijie` to search by full pinyin. For the global pinyin setting and the Everything 1.4 + IbEverythingExt setup, see the [pinyin search notes (Chinese)](docs/research/notes/pinyin-search.md).
 
+## To-do
+
+The fixes below are already on `main` but **not released yet**; the Microsoft Store version is still 1.0.3.0. A maintenance release will be prepared after enough updates have accumulated. See the [PowerToys 0.103 assessment (Chinese)](docs/research/powertoys-0.103-assessment.md) for details.
+
+- **Fallback-row identity fix (ready, unreleased):** expose each home fallback row's own `IFallbackCommandItem2.Id` across the COM boundary so per-row switches, "Include in global results", and fallback ranking use stable IDs. On upgrade, users may need to review their existing fallback-row settings.
+- **Cold-start home refresh fix (ready, unreleased):** publish a synchronous pending title so the first no-match query after a cold start shows its status row, and remove surplus placeholder rows in multi-row mode.
+- **Release checks:** package with the Store identity, then verify per-row switches, global inclusion, ranking and old-settings persistence, plus cold-start no-match/match queries, rapid typing, and 1/3/5 home rows.
+- **Evaluate fallback v2 (after the official SDK ships):** consider migrating home results to `FallbackResultsItem`; weigh its own results section (placed after global results), old-host compatibility, and settings migration.
+- **Optional, lower priority:** evaluate richer details via Adaptive Cards / `IDetails2` and other host features once the SDK supports them.
+
 ## Development
 
 Requires the .NET 10 SDK, Windows SDK 10.0.26100, and Developer Mode.
