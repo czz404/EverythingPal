@@ -6,10 +6,11 @@ using Microsoft.CommandPalette.Extensions.Toolkit;
 using EverythingPal.Core;
 using EverythingPal.Localization;
 using EverythingPal.Services;
+using Windows.Foundation;
 
 namespace EverythingPal;
 
-public partial class EverythingPalCommandsProvider : CommandProvider
+public partial class EverythingPalCommandsProvider : CommandProvider, ICommandProvider2
 {
     private readonly ICommandItem[] _commands;
     private IFallbackCommandItem[] _fallbacks = [];
@@ -36,7 +37,8 @@ public partial class EverythingPalCommandsProvider : CommandProvider
         RebuildFallbackGroup(EverythingPalSettings.Instance.FallbackRows);
 
         // Warm the shell icon cache in the background so the first searches (especially the
-        // home-screen fallback rows, which the host only keeps for a short while) get cache hits.
+        // home-screen fallback rows, which publish their title before resolving the icon) get
+        // cache hits.
         ShellIconProvider.WarmUpInBackground();
 
         // Row count is a user setting. FallbackCommands() below rebuilds the group when the count
@@ -47,6 +49,15 @@ public partial class EverythingPalCommandsProvider : CommandProvider
         EverythingPalSettings.Instance.Settings.SettingsChanged +=
             (_, _) => RebuildFallbackGroup(EverythingPalSettings.Instance.FallbackRows);
     }
+
+    // CmdPal discovers cross-process interfaces from the objects returned by
+    // GetApiExtensionStubs(). The 0.12 toolkit's list has no IFallbackCommandItem2 stub, so a
+    // trimmed COM server never exposes the per-row Id of our FallbackCommandItem instances and
+    // the host falls back to the shared command Id (or a generated value) for settings and
+    // ranking. IFallbackCommandItem2 already exists in SDK 0.12; this only teaches the host
+    // about it. Remove the workaround once the referenced toolkit ships its own stub.
+    object[] ICommandProvider2.GetApiExtensionStubs() =>
+        [.. base.GetApiExtensionStubs(), new FallbackIdStub()];
 
     public override ICommandItem[] TopLevelCommands() => _commands;
 
@@ -68,11 +79,30 @@ public partial class EverythingPalCommandsProvider : CommandProvider
         }
 
         _fallbackRows = rows;
-        _fallbackGroup = rows > 0 ? new EverythingFallbackGroup(rows) : null;
+        _fallbackGroup = rows > 0 ? new EverythingFallbackGroup(rows, () => RaiseItemsChanged()) : null;
         _fallbacks = _fallbackGroup?.Items ?? [];
 
         // The previous group is intentionally left undisposed: Command Palette keeps using the
         // fallback items it already fetched, and disposing their group would break later
         // UpdateQuery calls (blank rows) until the extension is reloaded.
+    }
+
+    // Discovery-only object; it is never returned as a command or shown in results.
+    private sealed partial class FallbackIdStub : IFallbackCommandItem2
+    {
+        public string Id => string.Empty;
+        public string DisplayTitle => string.Empty;
+        public string Title => string.Empty;
+        public string Subtitle => string.Empty;
+        public IContextItem[] MoreCommands => [];
+        public IIconInfo Icon => null!;
+        public ICommand Command => null!;
+        public IFallbackHandler FallbackHandler => null!;
+
+        public event TypedEventHandler<object, IPropChangedEventArgs> PropChanged
+        {
+            add { }
+            remove { }
+        }
     }
 }

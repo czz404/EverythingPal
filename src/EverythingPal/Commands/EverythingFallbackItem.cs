@@ -22,20 +22,22 @@ namespace EverythingPal;
 /// </summary>
 internal sealed partial class EverythingFallbackGroup : IDisposable
 {
-    // CmdPal detaches/ignores inline fallback updates that do not arrive within its ~200 ms budget.
-    // The home path is therefore kept short: 50 ms debounce (still coalesces keystrokes) + one
-    // es.exe call (~40 ms warm) puts Title assignment comfortably under 200 ms. The main search page
-    // keeps its own, longer, 150 ms debounce.
+    // Keep the home path short: 50 ms debounce (still coalesces keystrokes) + one es.exe call
+    // (~40 ms warm). CmdPal's 200 ms FallbackItemSlowTimeout only decides when to spawn additional
+    // workers for a slow synchronous UpdateQuery call; it is not a validity window for async
+    // results. The main search page keeps its own, longer, 150 ms debounce.
     private const int DebounceMilliseconds = 50;
     private readonly EverythingFallbackItem[] _items;
     private readonly EverythingPalPage _resultsPage = new();
+    private readonly Action? _notifyItemsChanged;
     private CancellationTokenSource? _cts;
     private string _query = string.Empty;
 
-    public EverythingFallbackGroup(int rowCount)
+    public EverythingFallbackGroup(int rowCount, Action? notifyItemsChanged = null)
     {
         rowCount = Math.Clamp(rowCount, 1, 5);
         _items = Enumerable.Range(0, rowCount).Select(index => new EverythingFallbackItem(this, index, rowCount)).ToArray();
+        _notifyItemsChanged = notifyItemsChanged;
     }
 
     public IFallbackCommandItem[] Items => _items;
@@ -71,6 +73,17 @@ internal sealed partial class EverythingFallbackGroup : IDisposable
         _cts = new CancellationTokenSource();
         var token = _cts.Token;
 
+        // CmdPal refreshes the home list only when it sees a fallback Title change during the
+        // synchronous UpdateQuery call. Our ES query completes later, so publish a pending title
+        // now: this guarantees the host refresh and makes every row renderable before the first
+        // result arrives. Without it a cold-start no-result query can finish without any later
+        // refresh (the host filters rows whose title is still empty).
+        var pendingTitle = $"{searchQuery}\u2026";
+        foreach (var item in _items)
+        {
+            item.ShowPending(pendingTitle);
+        }
+
         _ = Task.Run(
             async () =>
             {
@@ -104,7 +117,6 @@ internal sealed partial class EverythingFallbackGroup : IDisposable
 
         // Do not touch the rows on behalf of a query that was already superseded.
         token.ThrowIfCancellationRequested();
-        ClearAll();
 
         // The shared page may still hold the deferred initial query of the previous home search;
         // never let the next navigation open it with stale text.
@@ -121,6 +133,8 @@ internal sealed partial class EverythingFallbackGroup : IDisposable
         {
             token.ThrowIfCancellationRequested();
             _items[0].ShowNoResults(query);
+            ClearRowsFrom(1);
+            NotifyIfRowsWereCleared(1);
             return;
         }
 
@@ -128,6 +142,8 @@ internal sealed partial class EverythingFallbackGroup : IDisposable
         {
             token.ThrowIfCancellationRequested();
             _items[0].ShowStatus(status, outcome.Error, query);
+            ClearRowsFrom(1);
+            NotifyIfRowsWereCleared(1);
             return;
         }
 
@@ -140,6 +156,10 @@ internal sealed partial class EverythingFallbackGroup : IDisposable
         // inline row that represents multiple matches opens the complete list. The page only runs
         // the full search when the host first requests its items (task 3A).
         _resultsPage.SetSearchQuery(query);
+
+        // Only clear rows the new result set will not immediately overwrite, so a visible row
+        // never flashes blank between the pending placeholder and the resolved result/status.
+        ClearRowsFrom(plan.VisibleCount);
 
         var tasks = new Task[plan.VisibleCount];
         for (var i = 0; i < plan.VisibleCount; i++)
@@ -157,6 +177,11 @@ internal sealed partial class EverythingFallbackGroup : IDisposable
                 token);
         }
 
+        // All rows were given a pending title synchronously (so the host rendered them), but this
+        // query has fewer results: ask the host to re-read the fallback list so the cleared rows
+        // disappear instead of lingering as blank rows. Default one-row setups never take this path.
+        NotifyIfRowsWereCleared(plan.VisibleCount);
+
         await Task.WhenAll(tasks).ConfigureAwait(false);
     }
 
@@ -165,6 +190,22 @@ internal sealed partial class EverythingFallbackGroup : IDisposable
         foreach (var item in _items)
         {
             item.Clear();
+        }
+    }
+
+    private void ClearRowsFrom(int startIndex)
+    {
+        for (var i = startIndex; i < _items.Length; i++)
+        {
+            _items[i].Clear();
+        }
+    }
+
+    private void NotifyIfRowsWereCleared(int firstClearedIndex)
+    {
+        if (firstClearedIndex < _items.Length)
+        {
+            _notifyItemsChanged?.Invoke();
         }
     }
 
@@ -189,6 +230,19 @@ internal sealed partial class EverythingFallbackItem(EverythingFallbackGroup gro
 
     public override void UpdateQuery(string query) => group.OnUpdateQuery(query);
 
+    /// <summary>
+    /// Synchronous placeholder shown while the debounced ES query runs. It keeps Title non-empty
+    /// so CmdPal's home list refresh includes this row and can update it once results arrive.
+    /// </summary>
+    internal void ShowPending(string title)
+    {
+        Title = title;
+        Subtitle = string.Empty;
+        Icon = AppIcon;
+        Command = new NoOpCommand { Id = "czz404.everythingpal.fallback" };
+        MoreCommands = [];
+    }
+
     internal async Task ShowResultAsync(
         EverythingResult result,
         bool hasMultipleMatches,
@@ -203,8 +257,8 @@ internal sealed partial class EverythingFallbackItem(EverythingFallbackGroup gro
             ? hitFetchLimit ? Strings.FallbackShowMoreResults : Strings.FormatResultCount(returnedCount)
             : string.Empty;
 
-        // Fill the row immediately: CmdPal only keeps inline fallback rows for a short budget, so
-        // the row content must not wait for shell icon extraction. The icon is upgraded below.
+        // Fill the row immediately so the pending placeholder is replaced without waiting for
+        // shell icon extraction. The icon is upgraded below.
         Title = result.Name;
         Subtitle = note.Length == 0
             ? result.Directory
@@ -317,4 +371,3 @@ internal static class Icons
     internal static readonly IconInfo Folder = new("\uE8B7");
     internal static readonly IconInfo File = new("\uE8A5");
 }
-

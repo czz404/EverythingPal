@@ -96,7 +96,8 @@ internal static class ShellIconProvider
 
     /// <summary>
     /// Warms the cache for the most common file types in the background at extension start-up, so the
-    /// first search (and especially the 200 ms home-screen fallback budget) normally gets cache hits.
+    /// first search (and especially the home-screen fallback rows, which publish their title before
+    /// the icon is resolved) normally gets cache hits.
     /// Fire-and-forget; never throws.
     /// </summary>
     internal static void WarmUpInBackground()
