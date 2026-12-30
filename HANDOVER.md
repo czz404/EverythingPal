@@ -19,7 +19,11 @@
 - **1.0.4.0 内容**：修复 v1 回退行跨进程独立 ID（`FallbackIdStub`）；冷启动首页回退行同步 pending 标题刷新（并移除多余占位行）；「在资源管理器中显示」改用原始 `/select,"路径"` 参数（Core `ExplorerArguments.SelectFile`）。无能力变更（仍只 `runFullTrust`）。
 - **验证**：Core 测试 **167/167 通过**（进程内 xUnit runner；含 4 个 `ExplorerArguments` 用例）；扩展 Release 构建 0 警告 0 错误；`pack-store.ps1` 验证双架构/身份/未签名/自包含通过；裁剪后的包内 DLL 已确认包含 `FallbackIdStub` 与 `ExplorerArguments`。新包**尚未**在本机 CmdPal/Explorer 做真实 GUI 复验（本轮以 CUA 操作 Partner Center；认证通过后建议真机从 Store 更新后回归）。
 - **Partner Center 已在网页更新**：Packages 1.0.4.0 **Validated**（1.0.3.0 由平台自动标记移除）；Store listings 中英 What's new 已写入（状态 Updated）；Submission Options 保持 ASAP；Additional Testing Information 已写入 1.0.4.0 英文测试步骤并提示 Successfully saved。包验证警告仅 `runFullTrust`（沿用既有已批准能力）。
-- **下一步**：本机已安装的 Store 包仍为 1.0.3.0（认证/上架后尚未自动更新到本机），待 Microsoft Store 推送更新后做真机回归（逐行回退设置、冷启动零匹配、含空格路径的资源管理器定位）；如后续认证/商店有反馈则按反馈处理。
+- **本机 Store 1.0.4.0 实机验收通过（2026-12-30）**：本机已安装 Store 包 **1.0.4.0 x64**（PFN `EverythingPal.EverythingPal_33w78pmn50ga4`），宿主为 PowerToys 0.103.3622.0 / CmdPal 0.14.13621.0；宿主日志确认 `Started extension EverythingPal_1.0.4.0…` / `Loaded 2 command(s)`。真实界面验证（通过 PowerShell UI Automation 操作命令面板及其 WinUI 子窗口）：
+  - 搜索页输入 `Example` 返回 `Example_Meeting.pptx | C:\Sample\Test Folder\Weekly`；右键「在资源管理器中显示」打开标题为「Weekly - 文件资源管理器」的窗口并选中该 pptx（不是“文档”），验证后已关闭该测试窗口。
+  - CmdPal 设置 → 扩展 → Everything 搜索：版本显示 1.0.4.0，回退行组件的 `AutomationId` 为稳定 ID **`czz404.everythingpal.fallback.0`**；设置文件里该键已存在且写入成功（此前 Store 1.0.3.0 无该键）。测试时打开了「包含在主要结果中」，**当前保持开启**。
+  - 结束 CmdPal 与扩展进程后冷启动：首次主页查询零匹配 `zzzz_no_such_file_1613` 立即显示回退行「没有匹配结果 · 换个关键词，或检查 Everything 的索引设置。」（扩展日志 `fallback result: NoResults, 0 item(s)`）；随后 `Example` 显示回退行（`Ok, 1 item(s)`），`pptx` 显示「查看更多结果」（`Ok, 2 item(s)`），激活后进入 50 条结果的完整列表页。
+  - 备注：CUA 的 `listApps` 无法枚举 CmdPal 的 WinUI 3 窗口（内容在 `Microsoft.UI.Content.DesktopChildSiteBridge` 子窗口），本轮用 UI Automation 直接操作；CUA 仅用于 Partner Center 网页操作。验证后命令面板已返回主页并清空搜索框。
 
 ## 2026-12-28 最新状态（PowerToys 0.103 兼容性复核）
 

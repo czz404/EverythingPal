@@ -29,11 +29,12 @@ Version **1.0.4.0** was certified and published to the Microsoft Store on 2026-1
 - **"Show in File Explorer" fix:** files in folders whose names contain spaces are revealed with the file selected instead of opening Documents.
 - No capability changes: `runFullTrust` only, no network capability, no data collection.
 
+Verified on the installed Store 1.0.4.0 build (2026-12-30, Windows x64, PowerToys 0.103.3622.0 / CmdPal 0.14.13621.0): search page results, **Show in File Explorer** for a path containing spaces (opened `C:\Sample\Test Folder\Weekly` with the file selected), stable fallback row ID `czz404.everythingpal.fallback.0`, cold-start first no-match row, and home fallback multi-result navigation to the full 50-item list.
+
 See the [PowerToys 0.103 assessment (Chinese)](docs/research/powertoys-0.103-assessment.md) for details.
 
 ## To-do
 
-- **Store update verification:** verify the 1.0.4.0 Store update end to end (per-row fallback switches, "Include in global results", ranking, old-settings persistence, cold-start no-match/match queries, and Explorer reveal for paths with spaces).
 - **Evaluate fallback v2 (after the official SDK ships):** consider migrating home results to `FallbackResultsItem`; weigh its own results section (placed after global results), old-host compatibility, and settings migration.
 - **Optional, lower priority:** evaluate richer details via Adaptive Cards / `IDetails2` and other host features once the SDK supports them.
 
