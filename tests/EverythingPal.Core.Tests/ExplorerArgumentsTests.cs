@@ -40,9 +40,10 @@ public class ExplorerArgumentsTests
     }
 
     [Fact]
-    public void OpenFolder_doubles_a_root_trailing_backslash_before_the_closing_quote()
+    public void OpenFolder_preserves_the_single_trailing_separator_of_a_drive_root()
     {
-        Assert.Equal("\"C:\\\\\"", ExplorerArguments.OpenFolder(@"C:\"));
+        Assert.Equal("\"C:\\\"", ExplorerArguments.OpenFolder(@"C:\"));
+        Assert.Equal("\"E:\\\"", ExplorerArguments.OpenFolder(@"E:\"));
         Assert.Equal("\"\\\\server\\share\"", ExplorerArguments.OpenFolder(@"\\server\share\"));
     }
 }

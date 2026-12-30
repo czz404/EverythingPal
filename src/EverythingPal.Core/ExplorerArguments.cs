@@ -30,14 +30,8 @@ public static class ExplorerArguments
         ArgumentException.ThrowIfNullOrWhiteSpace(fullPath);
         var target = Path.TrimEndingDirectorySeparator(fullPath);
 
-        // Drive and UNC roots keep their trailing separator. Double trailing backslashes before
-        // the closing quote so the Windows command-line parser yields the original root path.
-        var trailingBackslashes = 0;
-        for (var i = target.Length - 1; i >= 0 && target[i] == '\\'; i--)
-        {
-            trailingBackslashes++;
-        }
-
-        return $"\"{target}{new string('\\', trailingBackslashes)}\"";
+        // Explorer reads the quoted path literally. A drive root needs one trailing
+        // backslash here. Doubling it sends Explorer to Documents instead.
+        return $"\"{target}\"";
     }
 }
