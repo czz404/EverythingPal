@@ -3,7 +3,7 @@
 > 给下一个 session 的交接。工作区：`C:\src\EverythingPal`
 > 先读本文件和 `README.md`，再用 `git status` 确认工作区状态。
 >
-> **状态：已发布到 Microsoft Store；Store live 1.0.3.0（2026-11-20 发布）**
+> **状态：已发布到 Microsoft Store；Store live 1.0.3.0（2026-11-20 发布）；1.0.4.0 已提交认证（2026-12-30，待通过后自动发布）**
 > - Store 页面：<https://apps.microsoft.com/detail/9NFD76MCDRJZ>
 > - 产品名 / Store ID：`EverythingPal` / `9NFD76MCDRJZ`
 > - 已上架版本 **`1.0.3.0`**（多匹配回车、引号短语、设置恢复、显式排序、详情面板、取消旧搜索）
@@ -11,6 +11,15 @@
 > - 上架材料入口：`docs/store/README.md`（提交清单）、`docs/store/packaging.md`（打包/身份）、
 >   `docs/store/listing.md`（商店文案）、`docs/store/certification-notes.md`（审核备注）、
 >   `docs/research/platform-and-store-research.md`（CmdPal API + Store 规则的实证研究）。
+
+## 2026-12-30 最新状态（1.0.4.0 已提交 Store 认证）
+
+- **发版**：用户决定发版；**1.0.4.0 已提交 Microsoft Store 认证**（Product `9NFD76MCDRJZ`，Partner Center **Submission 5** id `1152921505702889372`）。提交后页面状态 **Update in certification**（进度：Submission 已完成、Pre-processing），认证通常数小时、最多 3 个工作日；设置是 **通过后自动发布**（ASAP），未设 hold。认证通过前 Store live 仍为 1.0.3.0。
+- **包**：`artifacts/store-identity-1.0.4/EverythingPal_1.0.4.0_x64_arm64.msixbundle`，**22,391,222 B**，SHA256 `B16817F6FDC47F317731A5D5D948B8F498C789DA6EF33E01E437D977646760D3`，未签名；x64/arm64 msix SHA256 分别 `6D676B24…5E7138C` / `ED765A62…6D172EA3`；Identity `EverythingPal.EverythingPal` / `CN=A00B5A3A-58E9-4107-9446-154AD6F2B65F`，PublisherDisplayName/DisplayName `EverythingPal`。
+- **1.0.4.0 内容**：修复 v1 回退行跨进程独立 ID（`FallbackIdStub`）；冷启动首页回退行同步 pending 标题刷新（并移除多余占位行）；「在资源管理器中显示」改用原始 `/select,"路径"` 参数（Core `ExplorerArguments.SelectFile`）。无能力变更（仍只 `runFullTrust`）。
+- **验证**：Core 测试 **167/167 通过**（进程内 xUnit runner；含 4 个 `ExplorerArguments` 用例）；扩展 Release 构建 0 警告 0 错误；`pack-store.ps1` 验证双架构/身份/未签名/自包含通过；裁剪后的包内 DLL 已确认包含 `FallbackIdStub` 与 `ExplorerArguments`。新包**尚未**在本机 CmdPal/Explorer 做真实 GUI 复验（本轮以 CUA 操作 Partner Center；认证通过后建议真机从 Store 更新后回归）。
+- **Partner Center 已在网页更新**：Packages 1.0.4.0 **Validated**（1.0.3.0 由平台自动标记移除）；Store listings 中英 What's new 已写入（状态 Updated）；Submission Options 保持 ASAP；Additional Testing Information 已写入 1.0.4.0 英文测试步骤并提示 Successfully saved。包验证警告仅 `runFullTrust`（沿用既有已批准能力）。
+- **下一步**：在 Partner Center 查看 Submission 5 认证结果；通过后页面会变 published/Store live 1.0.4.0 → 将 README/listing/packaging/HANDOVER 状态从“已提交认证”改为“已上架”，并完成 Store 更新后的真机回归；如被拒，按反馈修复并重新提交。
 
 ## 2026-12-28 最新状态（PowerToys 0.103 兼容性复核）
 
@@ -204,6 +213,5 @@ scripts/capture-screenshots.ps1    自动截 CmdPal 窗口（商店截图，≥1
 scripts/generate-icons.py          多 scale 图标生成（Pillow）
 docs/store/                        商店材料；docs/qa/ QA 报告；docs/research/ 平台研究
 ```
-
 
 

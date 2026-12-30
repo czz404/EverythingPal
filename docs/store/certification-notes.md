@@ -1,23 +1,24 @@
 # Everything Search for Command Palette — 认证备注 / Notes for Certification
 
-> 状态：**v2（2026-11-20，1.0.3.0 更新）**。Partner Center 提交流程：*Submission options → Notes for certification*（即 **Additional testing information**）。
-> 英文短版可直接粘贴；中文版供内部审核/必要时补充。1.0.3.0 重点：多匹配回车、引号短语、设置恢复、显式排序、详情面板。UI 已支持中文/English 双语（跟随系统显示语言）；包能力只有 `runFullTrust`（`unvirtualizedResources` 与 desktop6 写虚拟化已移除并实测通过）。
+> 状态：**v3（2026-12-30，1.0.4.0 更新；已写入 Partner Center Additional Testing Information）**。Partner Center 提交流程：*Submission options → Notes for certification*（即 **Additional testing information**）。
+> 英文短版可直接粘贴；中文版供内部审核/必要时补充。1.0.4.0 重点：回到资源管理器时打开真实文件夹并选中文件、冷启动首次零匹配提示、主页回退行独立设置与排序、既有搜索功能回归。UI 已支持中文/English 双语（跟随系统显示语言）；包能力只有 `runFullTrust`（`unvirtualizedResources` 与 desktop6 写虚拟化已移除并实测通过）。
 
 ---
 
-## 1. 可直接粘贴的英文短版（Notes for certification，1.0.3.0）
+## 1. 可直接粘贴的英文短版（Notes for certification，1.0.4.0）
 
 ```text
 EverythingPal is a file search extension for Microsoft PowerToys Command Palette. Launching it from the Start menu opens a diagnostics dialog. The search interface is inside Command Palette.
 
 Prerequisites
-Install Microsoft PowerToys and enable Command Palette. Install voidtools Everything 1.4 or 1.5 and keep it running with a local folder indexed. EverythingPal includes the es.exe command-line client. No account or sign-in is required.
+Install Microsoft PowerToys with Command Palette enabled. Install voidtools Everything 1.4 or 1.5 and keep it running with a local folder indexed. EverythingPal includes the es.exe command-line client. No account or sign-in is required.
 
 How to verify this update
-1. Open Command Palette (default shortcut Win+Alt+Space), type Everything Search, and open the command. On a Simplified Chinese system, the command is named “Everything 搜索”.
-2. In an indexed folder, create two empty files named Annual Report.pdf and Annual revised Report.pdf. Once both appear in Everything, enter ext:pdf "Annual Report" in the extension. Of those two files, only Annual Report.pdf should appear. Select it to see its full path and size.
-3. To test home search, open the extension’s fallback commands in Command Palette settings. Enable the first row and “Include in the global result”. With the default one-row setting, search for Annual from the Command Palette home screen. Press Enter on the EverythingPal result to open the full list.
-4. To test settings persistence, change the result limit from 50 to 17, save, restart PowerToys, and reopen the extension settings. The saved value should still be 17.
+1. Open Command Palette (default shortcut Win+Alt+Space), type Everything Search, and open the command. On a Simplified Chinese system, the command is named “Everything 搜索”. Search for a file on your device to confirm results appear.
+2. Show in File Explorer: put a file in a folder whose path contains a space (for example C:\Test Folder\report.txt) and make sure Everything indexes it. Search for the file in EverythingPal, open its context menu, and choose “Show in File Explorer”. Explorer should open the containing folder with the file selected, not Documents.
+3. Home fallback rows: in Command Palette settings → Extensions → Everything Search, set Home result rows to 3 and reload the extensions. In Fallback commands, enable the rows and “Include in the global result”. Each row should be listed and toggle independently. Search from the Command Palette home screen for a file name; the EverythingPal rows should appear and open or select results as configured.
+4. Cold start no-match: after restarting Command Palette or reloading the extensions, type a query that matches nothing as your first home search. An EverythingPal row showing “No results” should appear; a later matching search should still show results.
+5. Settings persistence: change a setting such as the result limit, save, restart PowerToys, and reopen the extension settings; the saved value should persist.
 
 The extension queries the local Everything index through the bundled es.exe client. Search terms and results stay on the device.
 ```
@@ -47,6 +48,11 @@ The extension queries the local Everything index through the bundled es.exe clie
    “Include in the Global result” 后，在命令面板主页输入文件名即可看到内联结果
    （默认 1 行；扩展设置里可调 0–5 行）。
 5. 若未安装 Everything，第 3 步会显示可操作错误提示，属预期行为；安装并运行 Everything 后即可搜索。
+6. 1.0.4.0 回归：把文件放在路径含空格的文件夹（如 `C:\Test Folder\report.txt`），在结果右键选择
+   「在资源管理器中显示」，资源管理器应打开真实所在文件夹并选中该文件，而不是打开「文档」。
+7. 1.0.4.0 回归：在扩展设置把主页行数改为 3 并重载扩展；在 CmdPal 的「回退命令」中确认三行分别列出、
+   可独立开关；在主页搜索文件名，确认按配置显示结果。重启命令面板/重载扩展后，把零匹配查询作为
+   首次主页搜索，应看到“没有匹配结果”的回退行。
 
 能力说明
 - 包内**只声明了一个受限能力 `runFullTrust`**：注册并运行托管 Command Palette 扩展的打包 COM 服务器
@@ -153,4 +159,3 @@ The extension queries the local Everything index through the bundled es.exe clie
 | 4 | `THIRD-PARTY-NOTICES.md` 是否在包根目录 | 许可合规；packaging 验证 | store-packaging |
 | 5 | 认证备注字段长度上限 | 短版约 2,400 字符，若超限需删减 | 提交时确认 |
 | 6 | 测试机是否预装 Everything | 若审核机没有 Everything，结果页停在“未运行”属预期；备注已说明 | Lead |
-

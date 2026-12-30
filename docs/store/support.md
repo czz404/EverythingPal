@@ -3,7 +3,7 @@
 > 状态：**草稿 v1（2026-10-20）**。此文件同时用作 Store 支持信息页的内容来源与用户 FAQ。
 > 支持渠道：**GitHub Issues**（仓库已 public）：<https://github.com/czz404/EverythingPal/issues>
 > 支持邮箱：**TBD**（如无邮箱，把 Store 支持联系方式指向 GitHub Issues）。
-> 适用版本：v1.0.x（Store 当前 live 1.0.0.0；1.0.1.0 更新即将发布）。回复时间：尽力而为，无 SLA（TBD）。
+> 适用版本：v1.0.x（Store 当前 live 1.0.3.0；1.0.4.0 已提交认证，待通过后自动发布）。回复时间：尽力而为，无 SLA（TBD）。
 
 ---
 
@@ -61,7 +61,7 @@
 Windows 设置 → 应用 → 已安装的应用 → **Everything Search for Command Palette** → 卸载（或在 Store 库中卸载）。卸载会移除应用包与设置；`%LOCALAPPDATA%\EverythingPal`（日志）可能残留，可手动删除。你的 Everything 本体与本应用无关，不受影响。
 
 ### Q10. 支持哪些系统？需要什么版本的 PowerToys？
-Windows 11，或 Windows 10 2004（build 19041）及以上，x64 / ARM64；PowerToys 需包含 Command Palette（当前开发环境 0.13.12862，旧版本若不含 CmdPal 则无法使用）。Everything 支持 1.4 与 1.5a。
+Windows 11，或 Windows 10 2004（build 19041）及以上，x64 / ARM64；PowerToys 需包含 Command Palette（当前开发环境 PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0，旧版本若不含 CmdPal 则无法使用）。Everything 支持 1.4 与 1.5a。
 
 ### Q11. 为什么安装后开始菜单里点它只弹一个说明对话框？
 本应用是**命令面板扩展**，没有独立主界面。开始菜单入口用于展示诊断信息（是否检测到 PowerToys/Everything/es.exe、如何打开命令面板），这是预期行为，不是启动失败。（该诊断对话框已实现，见 `src/EverythingPal/Ui/LaunchDialog.cs`；若与你的版本不一致，请更新到最新版。）
@@ -155,4 +155,3 @@ Windows 11，或 Windows 10 2004（build 19041）及以上，x64 / ARM64；Power
 - **Privacy:** no telemetry, no network capability, no data collection; settings and logs stay on your device (`%LOCALAPPDATA%\EverythingPal`).
 - **Support / logs:** open an issue at <https://github.com/czz404/EverythingPal/issues> and include your Windows/PowerToys/Everything versions, reproduction steps and a redacted `extension.log`.
 - **Uninstall:** Windows Settings → Apps → Everything Search for Command Palette → Uninstall; delete `%LOCALAPPDATA%\EverythingPal` to remove leftover logs.
-

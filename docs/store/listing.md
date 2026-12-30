@@ -1,6 +1,6 @@
 # Everything Search for Command Palette — Microsoft Store 上架文案
 
-> 状态：**v1.4（2026-11-20，1.0.3.0 已发布）**，供 Partner Center 提交时逐字复制。v1.1 修正 Gallery/免费注册/默认 1 行/能力；v1.2 智能匹配 + 1920×1080 截图 + 1.0.1.0 更新；v1.3 回退行回车打开完整结果页 + 1.0.2.0 更新说明；v1.4 多匹配/引号/设置恢复/排序/详情面板 + 1.0.3.0 更新说明。**Store live 版本 1.0.3.0（2026-11-20 发布）。**
+> 状态：**v1.5（2026-12-30，1.0.4.0 已提交认证）**，供 Partner Center 提交时逐字复制。v1.1 修正 Gallery/免费注册/默认 1 行/能力；v1.2 智能匹配 + 1920×1080 截图 + 1.0.1.0 更新；v1.3 回退行回车打开完整结果页 + 1.0.2.0 更新说明；v1.4 多匹配/引号/设置恢复/排序/详情面板 + 1.0.3.0 更新说明；v1.5 回退行独立 ID/冷启动刷新/资源管理器定位 + 1.0.4.0 更新说明。**Store live 版本 1.0.3.0（2026-11-20 发布）；1.0.4.0 已提交认证（2026-12-30）。**
 > 负责：brand-materials（task-4）；包身份 / 打包由 store-packaging（task-3）负责，见 [packaging.md](packaging.md)。
 > 事实核对来源：Microsoft Learn（见文末「引用与核实」）；未经核实的字段用 **TBD** 标出，提交前必须逐项确认。
 
@@ -16,7 +16,7 @@
 | 市场 | 全部市场（All markets） | 建议 |
 | 语言（商店列表） | 中文（简体，zh-CN/zh-Hans）为主 + English (United States) | 建议；每个语言要单独上传一次截图。UI 已双语（跟随系统显示语言） |
 | 支持的体系结构 | x64 + ARM64（`.msixbundle`） | 由 packaging 提供 |
-| 提交版本 | **1.0.3.0**（Store 当前 live：1.0.3.0，2026-11-20 发布） | 更新包；版本递增、第四段 0（打包规则见 packaging.md），更新说明见 §13 |
+| 提交版本 | **1.0.4.0**（已提交认证，2026-12-30；Store 当前 live：1.0.3.0，2026-11-20 发布） | 更新包；版本递增、第四段 0（打包规则见 packaging.md），更新说明见 §13 |
 | 包内身份 | 用 Partner Center「Product identity」的值逐字替换（Name / Publisher / PublisherDisplayName） | 由 store-packaging 执行；**提交前必须核对** |
 | 商店图标 | `docs/store/assets/store-icon-300.png`（300×300 PNG） | 已生成 |
 | 截图 | `docs/store/screenshots/`（v2：1920×1080，4 张 + 可选 1 张） | ✅ 已启用（Lead approved 2026-10-21）：`01-search-page` / `02-home-inline-result`（默认 1 行）/ `03-context-menu` / `04-zero-result`（+可选 `05-program-files`） |
@@ -181,7 +181,7 @@ Privacy: see the privacy policy link on the Store listing (this app does not col
 | --- | --- |
 | OS | Windows 11（10.0.19041+ 起可安装；实际功能面向 Win11） |
 | 体系结构 | x64、ARM64 |
-| PowerToys | 已安装且启用 Command Palette（CmdPal；当前开发环境 0.13.12862） |
+| PowerToys | 已安装且启用 Command Palette（CmdPal；当前开发环境 PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0） |
 | Everything | voidtools Everything 1.4 或 1.5a **已安装并正在运行**（扩展只查询其索引） |
 | 网络 | 不需要；应用不声明网络能力 |
 | 磁盘 | 约 10 MB（含 .NET 运行时与 es.exe，最终以包为准） |
@@ -278,9 +278,28 @@ Privacy: see the privacy policy link on the Store listing (this app does not col
 
 ---
 
-## 13. 1.0.3.0 / 1.0.2.0 / 1.0.1.0 更新说明（What's new，提交时填入 “What's new in this version”）
+## 13. 1.0.4.0 / 1.0.3.0 / 1.0.2.0 / 1.0.1.0 更新说明（What's new，提交时填入 “What's new in this version”）
 
-> Store live **1.0.3.0**（2026-11-20 发布）。下面保留 1.0.3.0 的说明和旧版本段作历史。
+> 本次提交 **1.0.4.0**（2026-12-30 已提交认证）；Store live **1.0.3.0**（2026-11-20 发布）。下面保留 1.0.4.0 的说明和旧版本段作历史。
+
+### 1.0.4.0（本次更新）
+
+**中文（zh-CN）**
+```text
+1.0.4.0 更新：
+• 修复主页回退命令无法稳定分别保存设置的问题：每一行现在都有稳定的独立标识，逐行开关、“包含在全局结果中”和回退排序会更可靠地保留。升级后如果主页结果没有显示，请在「命令面板设置 → 扩展 → Everything 搜索 → 回退命令」检查原有设置。
+• 修复冷启动后首次搜索没有匹配时，主页没有显示“没有匹配结果”提示的问题。
+• 修复右键「在资源管理器中显示」在文件路径含空格时打开了“文档”而不是文件所在文件夹的问题；现在会打开真实所在文件夹并选中该文件。
+• 无能力变更：仍只声明 runFullTrust，无网络能力，不收集数据。
+```
+**English (en-US)**
+```text
+What's new in 1.0.4.0:
+• Fixed home fallback rows not keeping separate settings reliably: each row now has a stable ID, so per-row switches, "Include in global results", and fallback ranking are preserved more reliably. If home results do not appear after upgrading, review the fallback row settings in Command Palette settings → Extensions → Everything Search → Fallback commands.
+• Fixed the first no-match search after a cold start sometimes not showing the "No results" row on the home screen.
+• Fixed "Show in File Explorer" opening Documents instead of the file's folder when the path contains spaces; it now opens the real containing folder with the file selected.
+• No capability changes: still runFullTrust only, no network capability, no data collection.
+```
 
 ### 1.0.3.0（已发布）
 
@@ -358,6 +377,4 @@ What's new in 1.0.1.0:
 - [Microsoft Store Policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies) — 10.1.1 描述准确、10.1.2 完全可用/兼容性要求。
 
 **未核实 / 需现场确认（TBD）**：Short description、Product features、搜索词的硬上限；Partner Center 子类别 id；voidtools 再分发许可；headless 扩展的实际认证结果（见 `README.md` 风险与 `docs/research/platform-and-store-research.md`）。
-
-
 
