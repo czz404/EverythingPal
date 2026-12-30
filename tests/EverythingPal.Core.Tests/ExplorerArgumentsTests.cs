@@ -26,4 +26,23 @@ public class ExplorerArgumentsTests
         Assert.EndsWith(".pptx\"", args);
         Assert.DoesNotContain("\"/select,", args);
     }
+
+    [Theory]
+    [InlineData(@"E:\测试 文件夹", @"""E:\测试 文件夹""")]
+    [InlineData(@"E:\测试, 文件夹", @"""E:\测试, 文件夹""")]
+    [InlineData(@"E:\测试,文件夹", @"""E:\测试,文件夹""")]
+    [InlineData(@"E:\测试,目录\子文件夹", @"""E:\测试,目录\子文件夹""")]
+    [InlineData(@"C:\Test Folder\Sub, Folder", @"""C:\Test Folder\Sub, Folder""")]
+    [InlineData(@"\\server\share\folder, name", @"""\\server\share\folder, name""")]
+    public void OpenFolder_always_quotes_comma_and_space_paths(string path, string expected)
+    {
+        Assert.Equal(expected, ExplorerArguments.OpenFolder(path));
+    }
+
+    [Fact]
+    public void OpenFolder_doubles_a_root_trailing_backslash_before_the_closing_quote()
+    {
+        Assert.Equal("\"C:\\\\\"", ExplorerArguments.OpenFolder(@"C:\"));
+        Assert.Equal("\"\\\\server\\share\"", ExplorerArguments.OpenFolder(@"\\server\share\"));
+    }
 }

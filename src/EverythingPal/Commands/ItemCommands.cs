@@ -45,7 +45,7 @@ internal sealed partial class RevealInExplorerCommand(string fullPath, bool isFo
         {
             var target = Path.TrimEndingDirectorySeparator(fullPath);
             var psi = isFolder
-                ? new ProcessStartInfo("explorer.exe") { ArgumentList = { target } }
+                ? new ProcessStartInfo("explorer.exe") { Arguments = ExplorerArguments.OpenFolder(target) }
                 : new ProcessStartInfo("explorer.exe") { Arguments = ExplorerArguments.SelectFile(target) };
             psi.UseShellExecute = true;
             Process.Start(psi);
