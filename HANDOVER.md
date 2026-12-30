@@ -3,7 +3,7 @@
 > 给下一个 session 的交接。工作区：仓库根目录（`EverythingPal`）。
 > 先读本文件和 `README.md`，再用 `git status` 确认工作区状态。
 >
-> **状态：已发布到 Microsoft Store；Store live 1.0.4.0（2026-12-30 发布；上一版 1.0.3.0）**
+> **状态：已发布到 Microsoft Store；Store live 1.0.4.0（2026-12-30 发布）；1.0.5.0 已提交认证（2026-12-30，Submission 6，待通过后自动发布）**
 > - Store 页面：<https://apps.microsoft.com/detail/9NFD76MCDRJZ>
 > - 产品名 / Store ID：`EverythingPal` / `9NFD76MCDRJZ`
 > - 已上架版本 **`1.0.4.0`**（回退行独立 ID、冷启动首页刷新、资源管理器定位修复；上一版 1.0.3.0：多匹配回车、引号短语、设置恢复、显式排序、详情面板、取消旧搜索）
@@ -11,6 +11,18 @@
 > - 上架材料入口：`docs/store/README.md`（提交清单）、`docs/store/packaging.md`（打包/身份）、
 >   `docs/store/listing.md`（商店文案）、`docs/store/certification-notes.md`（审核备注）、
 >   `docs/research/platform-and-store-research.md`（CmdPal API + Store 规则的实证研究）。
+
+## 2026-12-30 最新状态（1.0.5.0 已提交 Store 认证）
+
+- **发版**：用户要求直接发新版；**1.0.5.0 已提交 Microsoft Store 认证**（Product `9NFD76MCDRJZ`，Partner Center **Submission 6** id `1152921505702890196`）。提交后页面 **Update in certification**（Submission 已完成、Pre-processing），认证通过后自动发布（ASAP）。认证通过前 Store live 仍为 1.0.4.0。
+- **修复内容**（另一 agent 2026-12-30 复核发现，commit `cb8435b`）：
+  - P1 并发回退查询竞争：旧查询恢复执行时可能覆盖新结果的标题/主命令/菜单。现使用 `FallbackQueryTracker` 版本号和 `_stateGate`/`_rowGate` 串行发布所有行属性、共享结果页、清行通知与图标更新；旧代次无法覆盖新代次，且切换标题前先将旧主命令置为 NoOp。
+  - P2 相同查询复用旧结果：清空后重新粘贴同一查询（宿主不传空查询）现在超过批次窗口即重新搜索；同一批多行回调仍只搜一次；`RaiseItemsChanged` 后的宿主同查询重读在抑制窗口内忽略，避免重查循环。
+  - P2 文件夹逗号路径：`ExplorerArguments.OpenFolder` 始终给文件夹路径加双引号（驱动器根尾反斜杠双写），`RevealInExplorerCommand` 的文件夹分支改用原始 `Arguments`，修复无空格但含逗号路径误开“文档”。
+- **包**：`artifacts/store-identity-1.0.5/EverythingPal_1.0.5.0_x64_arm64.msixbundle`，**22,393,687 B**，SHA256 `EBA52ECCB38C9F5BA11FD2F7F8EC1451415CC48C41C288803DCE2F7BBBDE1D11`，未签名；x64/arm64 msix SHA256 分别 `BD035A9B…9F1D427A` / `446627CF…8CC00863F`。
+- **验证**：Core 测试 **184/184 通过**（新增 10 个 `FallbackQueryTracker` 用例、7 个文件夹参数用例）；x64 与 ARM64 Release 编译 0 警告 0 错误；`pack-store.ps1` 验证身份/版本/双架构/未签名/自包含通过；隔离集成 harness 验证了暂停旧查询时发布新结果、占位阶段切换查询、同查询重新粘贴三项（最终标题和主命令均为最新文件，旧占位行被清除）。
+- **Partner Center 已更新**：Packages 1.0.5.0 Validated；Store listings 中英 What's new 已更新；Additional Testing Information 已写入 1.0.5.0 测试步骤并 Successfully saved；Submission Options 保持 ASAP。包验证只有既有 `runFullTrust` 警告。
+- **下一步**：等待 Submission 6 认证结果；通过后确认 Store live 1.0.5.0，再在已更新 Store 包上做真实界面回归（并发快速切换、清空后同词重贴、逗号文件夹定位）。
 
 ## 2026-12-30 最新状态（1.0.4.0 已通过认证并上架）
 

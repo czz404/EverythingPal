@@ -1,6 +1,6 @@
 # Everything Search for Command Palette — Microsoft Store 上架文案
 
-> 状态：**v1.5（2026-12-30，1.0.4.0 已发布）**，供 Partner Center 提交时逐字复制。v1.1 修正 Gallery/免费注册/默认 1 行/能力；v1.2 智能匹配 + 1920×1080 截图 + 1.0.1.0 更新；v1.3 回退行回车打开完整结果页 + 1.0.2.0 更新说明；v1.4 多匹配/引号/设置恢复/排序/详情面板 + 1.0.3.0 更新说明；v1.5 回退行独立 ID/冷启动刷新/资源管理器定位 + 1.0.4.0 更新说明。**Store live 版本 1.0.4.0（2026-12-30 发布；上一版 1.0.3.0）。**
+> 状态：**v1.6（2026-12-30，1.0.5.0 已打包并提交认证）**，供 Partner Center 提交时逐字复制。v1.1 修正 Gallery/免费注册/默认 1 行/能力；v1.2 智能匹配 + 1920×1080 截图 + 1.0.1.0 更新；v1.3 回退行回车打开完整结果页 + 1.0.2.0 更新说明；v1.4 多匹配/引号/设置恢复/排序/详情面板 + 1.0.3.0 更新说明；v1.5 回退行独立 ID/冷启动刷新/资源管理器定位 + 1.0.4.0 更新说明；v1.6 并发回退查询串行化/相同查询刷新/文件夹逗号路径 + 1.0.5.0 更新说明。**Store live 版本 1.0.4.0（2026-12-30 发布）；1.0.5.0 已提交认证（2026-12-30）。**
 > 负责：brand-materials（task-4）；包身份 / 打包由 store-packaging（task-3）负责，见 [packaging.md](packaging.md)。
 > 事实核对来源：Microsoft Learn（见文末「引用与核实」）；未经核实的字段用 **TBD** 标出，提交前必须逐项确认。
 
@@ -16,7 +16,7 @@
 | 市场 | 全部市场（All markets） | 建议 |
 | 语言（商店列表） | 中文（简体，zh-CN/zh-Hans）为主 + English (United States) | 建议；每个语言要单独上传一次截图。UI 已双语（跟随系统显示语言） |
 | 支持的体系结构 | x64 + ARM64（`.msixbundle`） | 由 packaging 提供 |
-| 提交版本 | **1.0.4.0**（已于 2026-12-30 发布，当前 Store live：1.0.4.0） | 更新包；版本递增、第四段 0（打包规则见 packaging.md），更新说明见 §13 |
+| 提交版本 | **1.0.5.0**（已提交认证，2026-12-30；Store 当前 live：1.0.4.0） | 更新包；版本递增、第四段 0（打包规则见 packaging.md），更新说明见 §13 |
 | 包内身份 | 用 Partner Center「Product identity」的值逐字替换（Name / Publisher / PublisherDisplayName） | 由 store-packaging 执行；**提交前必须核对** |
 | 商店图标 | `docs/store/assets/store-icon-300.png`（300×300 PNG） | 已生成 |
 | 截图 | `docs/store/screenshots/`（v2：1920×1080，4 张 + 可选 1 张） | ✅ 已启用（Lead approved 2026-10-21）：`01-search-page` / `02-home-inline-result`（默认 1 行）/ `03-context-menu` / `04-zero-result`（+可选 `05-program-files`） |
@@ -278,9 +278,28 @@ Privacy: see the privacy policy link on the Store listing (this app does not col
 
 ---
 
-## 13. 1.0.4.0 / 1.0.3.0 / 1.0.2.0 / 1.0.1.0 更新说明（What's new，提交时填入 “What's new in this version”）
+## 13. 1.0.5.0 / 1.0.4.0 / 1.0.3.0 / 1.0.2.0 / 1.0.1.0 更新说明（What's new，提交时填入 “What's new in this version”）
 
-> **1.0.4.0** 已于 2026-12-30 发布；Store live **1.0.4.0**（上一版 1.0.3.0 发布于 2026-11-20）。下面保留 1.0.4.0 的说明和旧版本段作历史。
+> 本次提交 **1.0.5.0**（2026-12-30 已提交认证）；Store live **1.0.4.0**（2026-12-30 发布）。下面保留 1.0.5.0 的说明和旧版本段作历史。
+
+### 1.0.5.0（本次更新）
+
+**中文（zh-CN）**
+```text
+1.0.5.0 更新：
+• 修复主页回退结果在快速连续切换查询时可能显示新结果却打开旧文件的问题；每次查询现在都有独立版本并按顺序发布，旧查询无法再覆盖新结果的操作。
+• 修复清空搜索框后再次粘贴同一个关键词时，主页仍沿用旧结果、不反映新建或重命名文件的问题。
+• 修复文件夹路径包含英文逗号（且整体没有空格）时，右键「在资源管理器中显示」误打开“文档”的问题；文件夹和文件路径现在都会显式加引号。
+• 无能力变更：仍只声明 runFullTrust，无网络能力，不收集数据。
+```
+**English (en-US)**
+```text
+What's new in 1.0.5.0:
+• Fixed home fallback results potentially opening an old file after quickly changing the query. Each search now has its own version and publishes in order, so an older query cannot overwrite the new result's action.
+• Fixed re-pasting the same query after clearing the search box showing stale home results instead of reflecting newly created or renamed files.
+• Fixed "Show in File Explorer" opening Documents for folder paths containing a comma without spaces. Folder and file paths are now always quoted explicitly.
+• No capability changes: still runFullTrust only, no network capability, no data collection.
+```
 
 ### 1.0.4.0（已发布）
 

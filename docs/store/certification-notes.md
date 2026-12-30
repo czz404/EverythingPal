@@ -1,11 +1,11 @@
 # Everything Search for Command Palette — 认证备注 / Notes for Certification
 
-> 状态：**v3（2026-12-30，1.0.4.0 更新并发布；已写入 Partner Center Additional Testing Information）**。Partner Center 提交流程：*Submission options → Notes for certification*（即 **Additional testing information**）。
-> 英文短版可直接粘贴；中文版供内部审核/必要时补充。1.0.4.0 重点：回到资源管理器时打开真实文件夹并选中文件、冷启动首次零匹配提示、主页回退行独立设置与排序、既有搜索功能回归。UI 已支持中文/English 双语（跟随系统显示语言）；包能力只有 `runFullTrust`（`unvirtualizedResources` 与 desktop6 写虚拟化已移除并实测通过）。
+> 状态：**v4（2026-12-30，1.0.5.0 更新）**。Partner Center 提交流程：*Submission options → Notes for certification*（即 **Additional testing information**）。
+> 英文短版可直接粘贴；中文版供内部审核/必要时补充。1.0.5.0 重点：并发回退查询串行发布（不打开旧文件）、清空后重新粘贴相同查询刷新结果、文件夹含逗号路径的「在资源管理器中显示」，以及 1.0.4.0 的既有功能回归。UI 已支持中文/English 双语（跟随系统显示语言）；包能力只有 `runFullTrust`（`unvirtualizedResources` 与 desktop6 写虚拟化已移除并实测通过）。
 
 ---
 
-## 1. 可直接粘贴的英文短版（Notes for certification，1.0.4.0）
+## 1. 可直接粘贴的英文短版（Notes for certification，1.0.5.0）
 
 ```text
 EverythingPal is a file search extension for Microsoft PowerToys Command Palette. Launching it from the Start menu opens a diagnostics dialog. The search interface is inside Command Palette.
@@ -15,10 +15,11 @@ Install Microsoft PowerToys with Command Palette enabled. Install voidtools Ever
 
 How to verify this update
 1. Open Command Palette (default shortcut Win+Alt+Space), type Everything Search, and open the command. On a Simplified Chinese system, the command is named “Everything 搜索”. Search for a file on your device to confirm results appear.
-2. Show in File Explorer: put a file in a folder whose path contains a space (for example C:\Test Folder\report.txt) and make sure Everything indexes it. Search for the file in EverythingPal, open its context menu, and choose “Show in File Explorer”. Explorer should open the containing folder with the file selected, not Documents.
-3. Home fallback rows: in Command Palette settings → Extensions → Everything Search, set Home result rows to 3 and reload the extensions. In Fallback commands, enable the rows and “Include in the global result”. Each row should be listed and toggle independently. Search from the Command Palette home screen for a file name; the EverythingPal rows should appear and open or select results as configured.
-4. Cold start no-match: after restarting Command Palette or reloading the extensions, type a query that matches nothing as your first home search. An EverythingPal row showing “No results” should appear; a later matching search should still show results.
-5. Settings persistence: change a setting such as the result limit, save, restart PowerToys, and reopen the extension settings; the saved value should persist.
+2. Show in File Explorer: make sure Everything indexes an empty folder whose name contains a comma but no spaces (for example C:\Test,Folder) and a file in a folder whose path contains a space (for example C:\Test Folder\report.txt). From the folder's context menu in EverythingPal choose “Show in File Explorer”; it should open that folder, not Documents. Do the same for the file; Explorer should open its containing folder with the file selected.
+3. Home fallback rows: in Command Palette settings → Extensions → Everything Search, enable the fallback row and “Include in the global result”. Search from the Command Palette home screen for a file name; the EverythingPal row should appear and open the item or the full list as configured.
+4. Query refresh: search the home screen for a name that matches nothing. Clear the search box, create a file with that name (or rename an existing match), wait for Everything to index it, then paste the same query again as one entry. The home fallback should show fresh results rather than a stale “No results” or old file name.
+5. Rapid query changes: from the home screen quickly switch between names that match different files. The row title, path and the file opened by Enter should all belong to the latest query.
+6. Settings persistence: change a setting such as the result limit, save, restart PowerToys, and reopen the extension settings; the saved value should persist.
 
 The extension queries the local Everything index through the bundled es.exe client. Search terms and results stay on the device.
 ```
@@ -48,9 +49,12 @@ The extension queries the local Everything index through the bundled es.exe clie
    “Include in the Global result” 后，在命令面板主页输入文件名即可看到内联结果
    （默认 1 行；扩展设置里可调 0–5 行）。
 5. 若未安装 Everything，第 3 步会显示可操作错误提示，属预期行为；安装并运行 Everything 后即可搜索。
-6. 1.0.4.0 回归：把文件放在路径含空格的文件夹（如 `C:\Test Folder\report.txt`），在结果右键选择
+7. 1.0.5.0 回归：准备一个名称含英文逗号且无空格的文件夹（如 `C:\Test,Folder`）；在首页结果右键选择
+   「在资源管理器中显示」，应直接打开该文件夹自身而不是「文档」。同时测试清空搜索框、新建/重命名匹配文件后
+   再次整段粘贴同一查询，结果应刷新；快速切换不同关键词时，按回车打开的目标应始终属于最新查询。
+8. 1.0.4.0 回归：把文件放在路径含空格的文件夹（如 `C:\Test Folder\report.txt`），在结果右键选择
    「在资源管理器中显示」，资源管理器应打开真实所在文件夹并选中该文件，而不是打开「文档」。
-7. 1.0.4.0 回归：在扩展设置把主页行数改为 3 并重载扩展；在 CmdPal 的「回退命令」中确认三行分别列出、
+9. 1.0.4.0 回归：在扩展设置把主页行数改为 3 并重载扩展；在 CmdPal 的「回退命令」中确认三行分别列出、
    可独立开关；在主页搜索文件名，确认按配置显示结果。重启命令面板/重载扩展后，把零匹配查询作为
    首次主页搜索，应看到“没有匹配结果”的回退行。
 

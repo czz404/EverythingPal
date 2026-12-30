@@ -22,14 +22,14 @@ With Everything 1.5, `pinyin-jian:nhsj` finds Chinese file names such as `你好
 
 ## Release status
 
-Version **1.0.4.0** was certified and published to the Microsoft Store on 2026-12-30. This update includes:
+Version **1.0.5.0** was submitted to the Microsoft Store for certification on 2026-12-30 and is awaiting certification/publishing. The Store listing remains on 1.0.4.0 until the new version passes certification. This update includes:
 
-- **Fallback-row identity fix:** each home fallback row now exposes its own `IFallbackCommandItem2.Id` across the COM boundary, so per-row switches, "Include in global results", and fallback ranking use stable IDs. On upgrade, users may need to review their existing fallback-row settings.
-- **Cold-start home refresh fix:** a synchronous pending title makes the first no-match query after a cold start show its status row; surplus placeholder rows are removed in multi-row mode.
-- **"Show in File Explorer" fix:** files in folders whose names contain spaces are revealed with the file selected instead of opening Documents.
+- **Concurrent fallback search safety:** every search now has its own generation and rows/results publish in order, so an older query cannot restore an old file's primary action, menus, title, icon or shared page after a newer result.
+- **Same-query refresh:** clearing the search box and pasting the same query again starts a fresh search, so newly created or renamed files are reflected instead of stale rows.
+- **Folder Explorer fix:** `Show in File Explorer` now explicitly quotes folder paths too, including names containing a comma without spaces.
 - No capability changes: `runFullTrust` only, no network capability, no data collection.
 
-Verified on the installed Store 1.0.4.0 build (2026-12-30, Windows x64, PowerToys 0.103.3622.0 / CmdPal 0.14.13621.0): search page results, **Show in File Explorer** for a path containing spaces (opened the real containing folder with the file selected), stable fallback row ID `czz404.everythingpal.fallback.0`, cold-start first no-match row, and home fallback multi-result navigation to the full 50-item list.
+Verification for 1.0.5.0: Core tests **184/184**, Release builds for x64 and ARM64 with 0 warnings/errors, and an isolated integration harness covering a stale result during a paused older query, a paused placeholder followed by a newer query, and re-pasting the same query after the batch window. Real Store 1.0.5.0 UI regression is pending certification/publication.
 
 See the [PowerToys 0.103 assessment (Chinese)](docs/research/powertoys-0.103-assessment.md) for details.
 
