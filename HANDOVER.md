@@ -3,23 +3,23 @@
 > 给下一个 session 的交接。工作区：`C:\src\EverythingPal`
 > 先读本文件和 `README.md`，再用 `git status` 确认工作区状态。
 >
-> **状态：已发布到 Microsoft Store；Store live 1.0.3.0（2026-11-20 发布）；1.0.4.0 已提交认证（2026-12-30，待通过后自动发布）**
+> **状态：已发布到 Microsoft Store；Store live 1.0.4.0（2026-12-30 发布；上一版 1.0.3.0）**
 > - Store 页面：<https://apps.microsoft.com/detail/9NFD76MCDRJZ>
 > - 产品名 / Store ID：`EverythingPal` / `9NFD76MCDRJZ`
-> - 已上架版本 **`1.0.3.0`**（多匹配回车、引号短语、设置恢复、显式排序、详情面板、取消旧搜索）
+> - 已上架版本 **`1.0.4.0`**（回退行独立 ID、冷启动首页刷新、资源管理器定位修复；上一版 1.0.3.0：多匹配回车、引号短语、设置恢复、显式排序、详情面板、取消旧搜索）
 > - Gallery PR **#207 已于 2026-10-21 合并**：<https://github.com/microsoft/CmdPal-Extensions/pull/207>；等待维护者重新生成 `extensions.json` 后出现在 CmdPal Gallery（WinGet 的 msstore 源已可直接安装）。
 > - 上架材料入口：`docs/store/README.md`（提交清单）、`docs/store/packaging.md`（打包/身份）、
 >   `docs/store/listing.md`（商店文案）、`docs/store/certification-notes.md`（审核备注）、
 >   `docs/research/platform-and-store-research.md`（CmdPal API + Store 规则的实证研究）。
 
-## 2026-12-30 最新状态（1.0.4.0 已提交 Store 认证）
+## 2026-12-30 最新状态（1.0.4.0 已通过认证并上架）
 
-- **发版**：用户决定发版；**1.0.4.0 已提交 Microsoft Store 认证**（Product `9NFD76MCDRJZ`，Partner Center **Submission 5** id `1152921505702889372`）。提交后页面状态 **Update in certification**（进度：Submission 已完成、Pre-processing），认证通常数小时、最多 3 个工作日；设置是 **通过后自动发布**（ASAP），未设 hold。认证通过前 Store live 仍为 1.0.3.0。
+- **发版结果**：**1.0.4.0 已通过 Microsoft Store 认证并上架（2026-12-30）**。Partner Center 页面显示 **“Congrats! Your product is now updated.” / “Your latest product is now available on Microsoft Store.”**，Store presence 为 **Submission 5**（Last modified on 12/30/2026）。提交记录：Product `9NFD76MCDRJZ`，Submission 5 id `1152921505702889372`，发布设置为认证通过后自动发布（ASAP）。
 - **包**：`artifacts/store-identity-1.0.4/EverythingPal_1.0.4.0_x64_arm64.msixbundle`，**22,391,222 B**，SHA256 `B16817F6FDC47F317731A5D5D948B8F498C789DA6EF33E01E437D977646760D3`，未签名；x64/arm64 msix SHA256 分别 `6D676B24…5E7138C` / `ED765A62…6D172EA3`；Identity `EverythingPal.EverythingPal` / `CN=A00B5A3A-58E9-4107-9446-154AD6F2B65F`，PublisherDisplayName/DisplayName `EverythingPal`。
 - **1.0.4.0 内容**：修复 v1 回退行跨进程独立 ID（`FallbackIdStub`）；冷启动首页回退行同步 pending 标题刷新（并移除多余占位行）；「在资源管理器中显示」改用原始 `/select,"路径"` 参数（Core `ExplorerArguments.SelectFile`）。无能力变更（仍只 `runFullTrust`）。
 - **验证**：Core 测试 **167/167 通过**（进程内 xUnit runner；含 4 个 `ExplorerArguments` 用例）；扩展 Release 构建 0 警告 0 错误；`pack-store.ps1` 验证双架构/身份/未签名/自包含通过；裁剪后的包内 DLL 已确认包含 `FallbackIdStub` 与 `ExplorerArguments`。新包**尚未**在本机 CmdPal/Explorer 做真实 GUI 复验（本轮以 CUA 操作 Partner Center；认证通过后建议真机从 Store 更新后回归）。
 - **Partner Center 已在网页更新**：Packages 1.0.4.0 **Validated**（1.0.3.0 由平台自动标记移除）；Store listings 中英 What's new 已写入（状态 Updated）；Submission Options 保持 ASAP；Additional Testing Information 已写入 1.0.4.0 英文测试步骤并提示 Successfully saved。包验证警告仅 `runFullTrust`（沿用既有已批准能力）。
-- **下一步**：在 Partner Center 查看 Submission 5 认证结果；通过后页面会变 published/Store live 1.0.4.0 → 将 README/listing/packaging/HANDOVER 状态从“已提交认证”改为“已上架”，并完成 Store 更新后的真机回归；如被拒，按反馈修复并重新提交。
+- **下一步**：本机已安装的 Store 包仍为 1.0.3.0（认证/上架后尚未自动更新到本机），待 Microsoft Store 推送更新后做真机回归（逐行回退设置、冷启动零匹配、含空格路径的资源管理器定位）；如后续认证/商店有反馈则按反馈处理。
 
 ## 2026-12-28 最新状态（PowerToys 0.103 兼容性复核）
 
@@ -28,7 +28,7 @@
 - **已修复（源码，尚未打包/发布）冷启动首次零匹配提示**：根因是宿主只在同步 `UpdateQuery` 返回时看到 `Title` 变化才刷新首页，而本插件只异步改标题，且空标题 fallback 行被过滤；200 ms 阈值仅用于调度慢调用，不是结果有效期。现在 `OnUpdateQuery` 同步给所有行写 pending 标题（`query…`），异步结果/状态再更新同一行；去掉异步路径开头的 `ClearAll`；多行结果不足时调用 `RaiseItemsChanged()` 移除多余空行。Release 构建 0 警告 0 错误；需用 1.0.4 打包版实测冷启动粘贴首个查询（零匹配/有匹配）、快速删改与多行 1/3/5 行。
 - **已修复（源码，尚未打包/发布）「在资源管理器中显示」误开文档**：这是本插件 `RevealInExplorerCommand` 的参数问题，不是 CmdPal 宿主 bug。旧实现用 `ArgumentList` 传整段 `/select,路径`，路径含空格时 .NET 给整段加引号，Explorer 解析失败便退回打开「文档」。现改用原始 `Arguments = "/select,\"路径\""`（Core 纯函数 `ExplorerArguments.SelectFile`），新增 4 个测试用例；Release 构建 0 警告 0 错误，探针输出 `/select,"C:\Sample\Test Folder\Weekly\Example_Meeting.pptx"`。未做真实 Explorer 窗口视觉复验。
 - **fallback v2 待 SDK 支持后评估**。NuGet 最高 `0.12.260812002`。0.14 宿主保留 0.12 的 76 个类型，新增 8 个。v2 分区位于全局结果之后，应先评估原先参与全局排序的用户体验、完整快照分页和 0.102 兼容。
-- **发版节奏（用户 2026-12-28 决定）**：**暂缓发版**，等后续积累更多更新内容后再统一打包维护版本（原计划 1.0.4，版本号待定）。两项修复已在 `main`，Store 仍为 1.0.3.0；待办清单见 `README.md` / `README.zh-CN.md` 的 To-do / 待办。Core 标准 VSTest 仍受本机 `Win32Exception(5)` 限制，本轮改动前 163/163 已由进程内 runner 通过。
+- **发版节奏（用户 2026-12-28 决定，历史）**：当时决定暂缓发版、等积累更多更新内容后再打包（原计划 1.0.4）。**2026-12-30 已发版 1.0.4.0（见上）**。Core 标准 VSTest 仍受本机 `Win32Exception(5)` 限制，2026-12-28 改动前 163/163 曾由进程内 runner 通过。
 - 详见 [0.103 评估报告](docs/research/powertoys-0.103-assessment.md)，含真实界面验证、隔离对照、根因与限制。
 
 ## 2026-11-20 最新状态（覆盖下方旧记录）
@@ -213,5 +213,3 @@ scripts/capture-screenshots.ps1    自动截 CmdPal 窗口（商店截图，≥1
 scripts/generate-icons.py          多 scale 图标生成（Pillow）
 docs/store/                        商店材料；docs/qa/ QA 报告；docs/research/ 平台研究
 ```
-
-

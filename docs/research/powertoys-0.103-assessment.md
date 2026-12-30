@@ -169,7 +169,7 @@ PowerToys 0.103 的宿主源码已经完整实现 v2 fallback：
 
 ## 7. 建议的后续动作
 
-1. **2026-12-30 更新：用户决定发版，1.0.4.0 已打包并提交 Microsoft Store 认证**（Submission 5，含本报告三项修复 + 资源管理器定位修复；认证通过前 Store live 仍为 1.0.3.0）。详见 `HANDOVER.md` 2026-12-30 段。
+1. **2026-12-30 更新：1.0.4.0 已通过 Microsoft Store 认证并上架**（Submission 5；Partner Center 显示 “Congrats! Your product is now updated.”）；Store live 版本为 1.0.4.0（含本报告相关修复及资源管理器定位修复）。详见 `HANDOVER.md` 2026-12-30 段。
 2. **积累足够内容后再打包并回归**。用现有 SDK 0.12 和 Store 身份打包，在独立身份的已打包版本上验证 §4.4 的逐行 ID、开关、全局显示、排序与重载持久化，以及 §4.5 的冷启动零匹配/有匹配、快速删改、多行 1/3/5 行刷新；通过后再提交 Store。发布说明需提示用户检查原有回退行设置（旧键无法保证与新键一一对应）。
 3. **单独规划 v2**。等 [NuGet SDK](https://api.nuget.org/v3-flatcontainer/microsoft.commandpalette.extensions/index.json) 提供完整支持后，验证分区位置、旧宿主和设置迁移，再决定是否替换 v1。
 

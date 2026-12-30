@@ -22,7 +22,7 @@ With Everything 1.5, `pinyin-jian:nhsj` finds Chinese file names such as `你好
 
 ## Release status
 
-Version **1.0.4.0** was submitted to the Microsoft Store for certification on 2026-12-30 and is awaiting certification/publishing. The Store listing remains on 1.0.3.0 until the new version passes certification. This update includes:
+Version **1.0.4.0** was certified and published to the Microsoft Store on 2026-12-30. This update includes:
 
 - **Fallback-row identity fix:** each home fallback row now exposes its own `IFallbackCommandItem2.Id` across the COM boundary, so per-row switches, "Include in global results", and fallback ranking use stable IDs. On upgrade, users may need to review their existing fallback-row settings.
 - **Cold-start home refresh fix:** a synchronous pending title makes the first no-match query after a cold start show its status row; surplus placeholder rows are removed in multi-row mode.
@@ -33,7 +33,7 @@ See the [PowerToys 0.103 assessment (Chinese)](docs/research/powertoys-0.103-ass
 
 ## To-do
 
-- **After 1.0.4.0 is published:** verify the Store update end to end (per-row fallback switches, "Include in global results", ranking, old-settings persistence, cold-start no-match/match queries, and Explorer reveal for paths with spaces) and update the release-status notes.
+- **Store update verification:** verify the 1.0.4.0 Store update end to end (per-row fallback switches, "Include in global results", ranking, old-settings persistence, cold-start no-match/match queries, and Explorer reveal for paths with spaces).
 - **Evaluate fallback v2 (after the official SDK ships):** consider migrating home results to `FallbackResultsItem`; weigh its own results section (placed after global results), old-host compatibility, and settings migration.
 - **Optional, lower priority:** evaluate richer details via Adaptive Cards / `IDetails2` and other host features once the SDK supports them.
 

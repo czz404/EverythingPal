@@ -1,6 +1,6 @@
 # Everything Search for Command Palette — 认证备注 / Notes for Certification
 
-> 状态：**v3（2026-12-30，1.0.4.0 更新；已写入 Partner Center Additional Testing Information）**。Partner Center 提交流程：*Submission options → Notes for certification*（即 **Additional testing information**）。
+> 状态：**v3（2026-12-30，1.0.4.0 更新并发布；已写入 Partner Center Additional Testing Information）**。Partner Center 提交流程：*Submission options → Notes for certification*（即 **Additional testing information**）。
 > 英文短版可直接粘贴；中文版供内部审核/必要时补充。1.0.4.0 重点：回到资源管理器时打开真实文件夹并选中文件、冷启动首次零匹配提示、主页回退行独立设置与排序、既有搜索功能回归。UI 已支持中文/English 双语（跟随系统显示语言）；包能力只有 `runFullTrust`（`unvirtualizedResources` 与 desktop6 写虚拟化已移除并实测通过）。
 
 ---
