@@ -3,6 +3,7 @@
 
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using EverythingPal.Core;
 using EverythingPal.Localization;
 using Microsoft.CommandPalette.Extensions;
 using Microsoft.CommandPalette.Extensions.Toolkit;
@@ -45,7 +46,7 @@ internal sealed partial class RevealInExplorerCommand(string fullPath, bool isFo
             var target = Path.TrimEndingDirectorySeparator(fullPath);
             var psi = isFolder
                 ? new ProcessStartInfo("explorer.exe") { ArgumentList = { target } }
-                : new ProcessStartInfo("explorer.exe") { ArgumentList = { $"/select,{target}" } };
+                : new ProcessStartInfo("explorer.exe") { Arguments = ExplorerArguments.SelectFile(target) };
             psi.UseShellExecute = true;
             Process.Start(psi);
             return CommandResult.Dismiss();
@@ -199,5 +200,3 @@ internal static class ClipboardHelper
         }
     }
 }
-
-

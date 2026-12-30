@@ -26,6 +26,7 @@ The fixes below are already on `main` but **not released yet**; the Microsoft St
 
 - **Fallback-row identity fix (ready, unreleased):** expose each home fallback row's own `IFallbackCommandItem2.Id` across the COM boundary so per-row switches, "Include in global results", and fallback ranking use stable IDs. On upgrade, users may need to review their existing fallback-row settings.
 - **Cold-start home refresh fix (ready, unreleased):** publish a synchronous pending title so the first no-match query after a cold start shows its status row, and remove surplus placeholder rows in multi-row mode.
+- **"Show in File Explorer" fix (ready, unreleased):** pass `/select,"path"` as a raw Explorer argument so files in folders whose names contain spaces are revealed with the file selected instead of opening Documents.
 - **Release checks:** package with the Store identity, then verify per-row switches, global inclusion, ranking and old-settings persistence, plus cold-start no-match/match queries, rapid typing, and 1/3/5 home rows.
 - **Evaluate fallback v2 (after the official SDK ships):** consider migrating home results to `FallbackResultsItem`; weigh its own results section (placed after global results), old-host compatibility, and settings migration.
 - **Optional, lower priority:** evaluate richer details via Adaptive Cards / `IDetails2` and other host features once the SDK supports them.

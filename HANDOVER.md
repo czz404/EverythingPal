@@ -17,6 +17,7 @@
 - **无需紧急重发 Store 1.0.3.0**。本机 PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0 x64（ABI `0.14.261221001`）已正常加载。无头搜索 `readme` 返回 20 条，首页输入 `EverythingPal.Core` 选中回退行按 Enter，完整页保留查询并显示 50 条匹配。
 - **已修复（源码，尚未打包/发布）回退行设置 ID**：Store 1.0.3.0 跨进程读取 `IFallbackCommandItem2` 返回 `E_NOINTERFACE`，宿主设置页实测使用共享动作 ID 或生成值；开发包中的 `.0` 等键不能代表 Store 包。`EverythingPalCommandsProvider` 现已显式实现 `ICommandProvider2.GetApiExtensionStubs()`，在基类返回值后追加仅实现 `IFallbackCommandItem2` 的 `FallbackIdStub`（SDK 0.12 已有接口，无需升级依赖）。隔离 COM 对照中三行均恢复 `.0/.1/.2`；进程内探测示例数 2、默认行 `.Id = czz404.everythingpal.fallback.0`。发版前验证已打包版本的逐行开关、全局显示、排序与旧设置衔接。
 - **已修复（源码，尚未打包/发布）冷启动首次零匹配提示**：根因是宿主只在同步 `UpdateQuery` 返回时看到 `Title` 变化才刷新首页，而本插件只异步改标题，且空标题 fallback 行被过滤；200 ms 阈值仅用于调度慢调用，不是结果有效期。现在 `OnUpdateQuery` 同步给所有行写 pending 标题（`query…`），异步结果/状态再更新同一行；去掉异步路径开头的 `ClearAll`；多行结果不足时调用 `RaiseItemsChanged()` 移除多余空行。Release 构建 0 警告 0 错误；需用 1.0.4 打包版实测冷启动粘贴首个查询（零匹配/有匹配）、快速删改与多行 1/3/5 行。
+- **已修复（源码，尚未打包/发布）「在资源管理器中显示」误开文档**：这是本插件 `RevealInExplorerCommand` 的参数问题，不是 CmdPal 宿主 bug。旧实现用 `ArgumentList` 传整段 `/select,路径`，路径含空格时 .NET 给整段加引号，Explorer 解析失败便退回打开「文档」。现改用原始 `Arguments = "/select,\"路径\""`（Core 纯函数 `ExplorerArguments.SelectFile`），新增 4 个测试用例；Release 构建 0 警告 0 错误，探针输出 `/select,"C:\Sample\Test Folder\Weekly\Example_Meeting.pptx"`。未做真实 Explorer 窗口视觉复验。
 - **fallback v2 待 SDK 支持后评估**。NuGet 最高 `0.12.260812002`。0.14 宿主保留 0.12 的 76 个类型，新增 8 个。v2 分区位于全局结果之后，应先评估原先参与全局排序的用户体验、完整快照分页和 0.102 兼容。
 - **发版节奏（用户 2026-12-28 决定）**：**暂缓发版**，等后续积累更多更新内容后再统一打包维护版本（原计划 1.0.4，版本号待定）。两项修复已在 `main`，Store 仍为 1.0.3.0；待办清单见 `README.md` / `README.zh-CN.md` 的 To-do / 待办。Core 标准 VSTest 仍受本机 `Win32Exception(5)` 限制，本轮改动前 163/163 已由进程内 runner 通过。
 - 详见 [0.103 评估报告](docs/research/powertoys-0.103-assessment.md)，含真实界面验证、隔离对照、根因与限制。
@@ -203,7 +204,6 @@ scripts/capture-screenshots.ps1    自动截 CmdPal 窗口（商店截图，≥1
 scripts/generate-icons.py          多 scale 图标生成（Pillow）
 docs/store/                        商店材料；docs/qa/ QA 报告；docs/research/ 平台研究
 ```
-
 
 
 
