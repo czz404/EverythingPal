@@ -3,10 +3,10 @@
 > 给下一个 session 的交接。工作区：仓库根目录（`EverythingPal`）。
 > 先读本文件和 `README.md`，再用 `git status` 确认工作区状态。
 >
-> **状态：已发布到 Microsoft Store；Store live 1.0.4.0（2026-12-30 发布）；1.0.5.0 已提交认证（2026-12-30，Submission 6，待通过后自动发布）**
+> **状态：已发布到 Microsoft Store；Store live 1.0.5.0（2026-12-30 发布；上一版 1.0.4.0）**
 > - Store 页面：<https://apps.microsoft.com/detail/9NFD76MCDRJZ>
 > - 产品名 / Store ID：`EverythingPal` / `9NFD76MCDRJZ`
-> - 已上架版本 **`1.0.4.0`**（回退行独立 ID、冷启动首页刷新、资源管理器定位修复；上一版 1.0.3.0：多匹配回车、引号短语、设置恢复、显式排序、详情面板、取消旧搜索）
+> - 已上架版本 **`1.0.5.0`**（并发回退查询串行化、相同查询刷新、文件夹逗号路径修复；上一版 1.0.4.0：回退行独立 ID、冷启动首页刷新、资源管理器定位修复）
 > - Gallery PR **#207 已于 2026-10-21 合并**：<https://github.com/microsoft/CmdPal-Extensions/pull/207>；等待维护者重新生成 `extensions.json` 后出现在 CmdPal Gallery（WinGet 的 msstore 源已可直接安装）。
 > - 上架材料入口：`docs/store/README.md`（提交清单）、`docs/store/packaging.md`（打包/身份）、
 >   `docs/store/listing.md`（商店文案）、`docs/store/certification-notes.md`（审核备注）、
@@ -14,6 +14,7 @@
 
 ## 2026-12-30 最新状态（1.0.5.0 已提交 Store 认证）
 
+- **后续结论（认证/复测）**：1.0.5.0 已通过认证并上架；本机 Store 版已更新到 **1.0.5.0 x64**，另一 agent 的复测确认 1.0.5.0 的并发串行化、同词刷新、逗号路径修复均通过（184/184 测试、定位 8/8、并发 6/6、压力 15×20 轮）。复测新发现 **盘符根目录右键定位**仍误开“文档”：`ExplorerArguments.OpenFolder` 把根目录尾部反斜杠双写成 `"E:\\"`，Explorer 需要 `"E:\"`。已在 `main` 修正为只保留一个尾反斜杠并同步测试断言（184/184 通过），**尚未发版，纳入下一次维护版本**；当前 Store 1.0.5.0 仍含该边界问题。
 - **发版**：用户要求直接发新版；**1.0.5.0 已提交 Microsoft Store 认证**（Product `9NFD76MCDRJZ`，Partner Center **Submission 6** id `1152921505702890196`）。提交后页面 **Update in certification**（Submission 已完成、Pre-processing），认证通过后自动发布（ASAP）。认证通过前 Store live 仍为 1.0.4.0。
 - **修复内容**（另一 agent 2026-12-30 复核发现，commit `cb8435b`）：
   - P1 并发回退查询竞争：旧查询恢复执行时可能覆盖新结果的标题/主命令/菜单。现使用 `FallbackQueryTracker` 版本号和 `_stateGate`/`_rowGate` 串行发布所有行属性、共享结果页、清行通知与图标更新；旧代次无法覆盖新代次，且切换标题前先将旧主命令置为 NoOp。

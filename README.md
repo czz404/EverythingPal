@@ -22,14 +22,14 @@ With Everything 1.5, `pinyin-jian:nhsj` finds Chinese file names such as `你好
 
 ## Release status
 
-Version **1.0.5.0** was submitted to the Microsoft Store for certification on 2026-12-30 and is awaiting certification/publishing. The Store listing remains on 1.0.4.0 until the new version passes certification. This update includes:
+Version **1.0.5.0** was certified and published to the Microsoft Store on 2026-12-30. This update includes:
 
 - **Concurrent fallback search safety:** every search now has its own generation and rows/results publish in order, so an older query cannot restore an old file's primary action, menus, title, icon or shared page after a newer result.
 - **Same-query refresh:** clearing the search box and pasting the same query again starts a fresh search, so newly created or renamed files are reflected instead of stale rows.
 - **Folder Explorer fix:** `Show in File Explorer` now explicitly quotes folder paths too, including names containing a comma without spaces.
 - No capability changes: `runFullTrust` only, no network capability, no data collection.
 
-Verification for 1.0.5.0: Core tests **184/184**, Release builds for x64 and ARM64 with 0 warnings/errors, and an isolated integration harness covering a stale result during a paused older query, a paused placeholder followed by a newer query, and re-pasting the same query after the batch window. Real Store 1.0.5.0 UI regression is pending certification/publication.
+Verification for 1.0.5.0: Core tests **184/184**, Release builds for x64 and ARM64 with 0 warnings/errors, isolated concurrency/same-query integration tests, and a real Store 1.0.5.0 regression run. That run also found one drive-root edge case for “Show in File Explorer”; it is fixed on `main` and will ship in the next maintenance release.
 
 See the [PowerToys 0.103 assessment (Chinese)](docs/research/powertoys-0.103-assessment.md) for details.
 

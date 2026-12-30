@@ -3,7 +3,7 @@
 > 状态：**草稿 v1（2026-10-20）**。此文件同时用作 Store 支持信息页的内容来源与用户 FAQ。
 > 支持渠道：**GitHub Issues**（仓库已 public）：<https://github.com/czz404/EverythingPal/issues>
 > 支持邮箱：**TBD**（如无邮箱，把 Store 支持联系方式指向 GitHub Issues）。
-> 适用版本：v1.0.x（Store 当前 live 1.0.4.0；1.0.5.0 已提交认证，待通过后自动发布）。回复时间：尽力而为，无 SLA（TBD）。
+> 适用版本：v1.0.x（Store 当前 live 1.0.5.0，2026-12-30 发布）。回复时间：尽力而为，无 SLA（TBD）。
 
 ---
 
