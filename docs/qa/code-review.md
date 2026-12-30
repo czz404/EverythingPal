@@ -2,7 +2,7 @@
 
 **Reviewer:** qa-verify (independent QA; no product code changed by this review)
 **Date:** 2026-10-20
-**Baseline:** worktree at commit `805d2e9` (branch `main`), reviewed after the Lead declared src FROZEN.
+**Baseline:** worktree at commit `7fb140b` (branch `main`), reviewed after the Lead declared src FROZEN.
 **Scope:** full `git diff` of tracked files + all new source/test/script files in the worktree (27 tracked files changed, ~40 new files incl. assets). Excluded: PNG asset pixel content (verified by brand-materials/T4), marketing docs, and my own QA scripts (`scripts/verify-build.ps1`, `scripts/capture-screenshots.ps1`).
 **Method:** read every changed source file and new file end-to-end, cross-checked against `docs/research/platform-and-store-research.md` (CmdPal fallback model, 200 ms fallback budget, Store policies), the installed CmdPal host behaviour (0.13.12862) and Microsoft MSIX/SignTool documentation. Findings are limited to concrete bugs, regressions, performance issues and Store/certification risks.
 

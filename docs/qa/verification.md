@@ -10,7 +10,7 @@
 | # | ID | Status | Check | Detail |
 |---|---|---|---|---|
 | 1 | ENV-01 | PASS | Toolchain available | dotnet 10.0.402; pwsh 7.6.7; Windows_NT |
-| 2 | ENV-02 | PASS | Git worktree state recorded | commit 90e6108; 28 modified/untracked path(s) |
+| 2 | ENV-02 | PASS | Git worktree state recorded | commit e482c8d; 28 modified/untracked path(s) |
 | 3 | ENV-03 | PASS | makeappx available | C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\makeappx.exe |
 | 4 | ENV-04 | PASS | Expected package identity resolved | Name=EverythingPal; Publisher=CN=czz404; PublisherDisplayName=EverythingPal; Version=from staged manifest |
 | 5 | TEST-01 | PASS | Elevated dotnet test (reused result) | 67/67 passed, 0 skipped, 0 failed — reused TRX from 17:47:24 (-SkipTests) |
@@ -52,7 +52,7 @@
 | trimming | enabled |
 | everythingpalInstalled | EverythingPal_0.2.0.0_X64__EverythingPal_b32a3jmekh2ja |
 | everythingRunning | True |
-| git commit | 90e61080b8e1083ac5b4a08f58416d3d0d561153 (dirty: True, 28 changed path(s)) |
+| git commit | e482c8d1217f5d16cd12cb09f55150b0b355274f (dirty: True, 28 changed path(s)) |
 | durations | 12 s |
 
 ## Artifacts
@@ -106,7 +106,7 @@ status: NoResults
 
 ### ENV-02 - PASS
 
-- commit: 90e61080b8e1083ac5b4a08f58416d3d0d561153
+- commit: e482c8d1217f5d16cd12cb09f55150b0b355274f
 - changed paths: 28
 
 ### TEST-01 - PASS
@@ -193,8 +193,8 @@ pwsh -File scripts/verify-build.ps1 -Architectures x64 -SkipTests
     "everythingRunning": true
   },
   "git": {
-    "commit": "90e61080b8e1083ac5b4a08f58416d3d0d561153",
-    "shortCommit": "90e6108",
+    "commit": "e482c8d1217f5d16cd12cb09f55150b0b355274f",
+    "shortCommit": "e482c8d",
     "dirty": true,
     "changedFileCount": 28
   },
@@ -291,9 +291,9 @@ pwsh -File scripts/verify-build.ps1 -Architectures x64 -SkipTests
       "category": "Environment",
       "name": "Git worktree state recorded",
       "status": "PASS",
-      "detail": "commit 90e6108; 28 modified/untracked path(s)",
+      "detail": "commit e482c8d; 28 modified/untracked path(s)",
       "evidence": [
-        "commit: 90e61080b8e1083ac5b4a08f58416d3d0d561153",
+        "commit: e482c8d1217f5d16cd12cb09f55150b0b355274f",
         "changed paths: 28"
       ]
     },

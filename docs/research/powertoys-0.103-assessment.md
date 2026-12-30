@@ -96,7 +96,7 @@ PowerToys 0.103 把整套 PowerToys 迁到了 .NET 11，但 **CmdPal 扩展是�
 | 代码副本，按原发布参数裁剪，3 行 | 1 | 三行都失败，初始动作 ID 都是 `czz404.everythingpal.fallback` |
 | 同一副本，仅补上接口示例，3 行 | 2 | 三次均返回 `S_OK`，可读到 `.0`、`.1`、`.2` |
 
-复现使用独立的 .NET 10 客户端，通过 `CoCreateInstance` 取 `IExtension`，按宿主顺序读取接口示例、顶层命令和回退行。两份副本均来自 `58e18ff`，使用独立 CLSID、临时设置和日志、控制台生命周期、x64 Release 自包含裁剪发布，未安装到系统。对照变量为在 `EverythingPalCommandsProvider` 上显式重新实现 `ICommandProvider2.GetApiExtensionStubs()`，保留基类返回值并追加一个仅实现 `IFallbackCommandItem2` 的示例对象。普通进程内类型检查无法覆盖这个问题。两份裁剪构建均有 Windows SDK 和 WinRT.Runtime 的 IL2104 警告。
+复现使用独立的 .NET 10 客户端，通过 `CoCreateInstance` 取 `IExtension`，按宿主顺序读取接口示例、顶层命令和回退行。两份副本均来自 `c6d22b4`，使用独立 CLSID、临时设置和日志、控制台生命周期、x64 Release 自包含裁剪发布，未安装到系统。对照变量为在 `EverythingPalCommandsProvider` 上显式重新实现 `ICommandProvider2.GetApiExtensionStubs()`，保留基类返回值并追加一个仅实现 `IFallbackCommandItem2` 的示例对象。普通进程内类型检查无法覆盖这个问题。两份裁剪构建均有 Windows SDK 和 WinRT.Runtime 的 IL2104 警告。
 
 真实 CmdPal 设置页的回退卡片将 `AutomationId` 绑定到 `fallback.Id`。在多匹配和零匹配后，分别观察到提供者前缀加数字的生成值和无后缀的 `czz404.everythingpal.fallback`。本机 Store 身份下没有 `.0`，开发包身份另有 `.0` 等记录。旧版 [0.102 实测记录](../qa/notes/powertoys-0.102-runtime.md) 也出现过无后缀键，现有证据不足以归因于 0.103 更新。
 

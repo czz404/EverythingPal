@@ -128,7 +128,7 @@ PE machine=0x8664 (x64)  CLR header RVA=0x00000000  (无 CLR 头 = native, 无�
 
 - 包根目录存在，`AppxManifest.xml` Identity：`Name="EverythingPal.EverythingPal" Publisher="CN=A00B5A3A-..." Version="1.0.2.0" ProcessorArchitecture="x64"`；Stack 版 PFN = **`EverythingPal.EverythingPal_33w78pmn50ga4`**。
 - 清单含：`windows.comServer`（ExeServer `EverythingPal.exe -RegisterProcessAsComServer`，ClassId `a2b723c3-d9d7-4a91-941f-2314f448299d`）+ `windows.appExtension Name=com.microsoft.commandpalette`（`CmdPalProvider/CreateInstance`、`SupportedInterfaces/Commands`）。
-- 载荷：`Tools\es.exe` 262,824 B，FileVersion **1.1.1.39**；`EverythingPal.dll` AssemblyVersion 1.0.0.0 / Informational `1.0.0+34645dc5...`（包版本 1.0.2.0，程序集版本 1.0.0.0，属项目既有约定）。
+- 载荷：`Tools\es.exe` 262,824 B，FileVersion **1.1.1.39**；`EverythingPal.dll` AssemblyVersion 1.0.0.0 / Informational `1.0.0+a253becd...`（包版本 1.0.2.0，程序集版本 1.0.0.0，属项目既有约定）。
 - CmdPal 设置（只读）`%LOCALAPPDATA%\Packages\Microsoft.CommandPalette_8wekyb3d8bbwe\LocalState\settings.json`（23,233 B，10-22 17:17:01）：
   - `ProviderSettings["EverythingPal.EverythingPal_33w78pmn50ga4!App!ID"]`：`IsEnabled=true`、`SearchWeight=Normal`，有 6 个 fallback 条目 + `czz404.everythingpal.fallback`，`PinnedCommandIds=[]`。
   - `Aliases["e "]` -> `CommandId: EverythingPal.EverythingPal_33w78pmn50ga4!App!ID16904776974876113808`。

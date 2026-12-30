@@ -114,7 +114,7 @@
 
 ### S1（建议，真实小 bug，非宿主相关）：fallback 行数设置解析失败时默认值不一致
 - 位置：`src/EverythingPal/Services/EverythingPalSettings.cs:45`（`TextSetting` 默认 `"1"`）、`:76`（`int.TryParse` 失败时回退 **3**）、`README.md:134`（文档写明默认 `1`）。
-- 影响：用户在设置里把 `everythingPal.FallbackRows` 写成非数字（如误输入），主页会**多出 2 行**内联 fallback（1 → 3），与文档/初始值不符；这也是「默认 1 行」改造（commit a421b77）后的残留。
+- 影响：用户在设置里把 `everythingPal.FallbackRows` 写成非数字（如误输入），主页会**多出 2 行**内联 fallback（1 → 3），与文档/初始值不符；这也是「默认 1 行」改造（commit 6d0549c）后的残留。
 - 建议改法：加常量并让两处一致，例如
   ```csharp
   private const int DefaultFallbackRows = 1;            // 与 _fallbackRows 初始值 "1" 一致
