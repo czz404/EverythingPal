@@ -63,7 +63,7 @@
     because it depends on a fresh install and briefly shows UI.
 
 .PARAMETER InstalledSmokeQuery
-    Query used for the installed-package --search-test. Default "Sample".
+    Query used for the installed-package --search-test. Default "sample".
 
 .PARAMETER SkipBuild
     Forwarded to pack-store.ps1: reuse publish-<arch> output instead of running dotnet publish.
@@ -123,7 +123,7 @@ param(
     [switch]$SkipPack,
     [switch]$SkipSmoke,
     [switch]$InstalledPackageSmoke,
-    [string]$InstalledSmokeQuery = "Sample",
+    [string]$InstalledSmokeQuery = "sample",
     [switch]$SkipBuild,
     [switch]$Untrimmed,
     [string]$SmokeQuery = "readme",

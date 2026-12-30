@@ -40,7 +40,7 @@ public class EverythingGuiDiscoveryTests
         var inputs = new EverythingGuiDiscoveryInputs
         {
             RunningProcessPaths = [@"C:\Apps\Everything\Everything.exe"],
-            UninstallLocations = [@"C:\Apps\Everything"],
+            UninstallLocations = [@"c:\APPS\everything"],
             CommonDirectories = [@"C:\Apps\Everything"],
             PathVariable = @"C:\Apps\Everything;",
         };

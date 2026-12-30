@@ -12,15 +12,15 @@ public class QueryNormalizerTests
     [InlineData(null, "")]
     [InlineData("", "")]
     [InlineData("   ", "")]
-    [InlineData("Sample", "Sample")]
-    [InlineData("  Sample  ", "Sample")]
-    [InlineData("\"Sample\"", "Sample")]
-    [InlineData("'Sample'", "'Sample'")]
-    [InlineData("C:\\Sample\\", "C:\\Sample")]
-    [InlineData("C:/Sample/", "C:/Sample")]
+    [InlineData("sample", "sample")]
+    [InlineData("  sample  ", "sample")]
+    [InlineData("\"sample\"", "sample")]
+    [InlineData("'sample'", "'sample'")]
+    [InlineData("C:\\sample\\", "C:\\sample")]
+    [InlineData("D:/sample/", "D:/sample")]
     [InlineData("D:\\", "D:")]
     [InlineData("C:", "C:")]
-    [InlineData("folder:Sample ext:lnk", "folder:Sample ext:lnk")]
+    [InlineData("folder:sample ext:lnk", "folder:sample ext:lnk")]
     [InlineData("want*", "want*")]
     public void Normalize_handles_known_es_quirks(string? input, string expected)
     {
@@ -35,15 +35,15 @@ public class EsArgumentsTests
     [Fact]
     public void Build_uses_export_json_and_never_the_bogus_folder_switch()
     {
-        var commandLine = EsArguments.Build("Sample", @"C:\temp\out.json", DefaultOptions);
+        var commandLine = EsArguments.Build("sample", @"C:\temp\out.json", DefaultOptions);
 
         Assert.Equal("-export-json", commandLine.FixedArguments[0]);
         Assert.Equal(@"C:\temp\out.json", commandLine.FixedArguments[1]);
         Assert.DoesNotContain("-folder", commandLine.FixedArguments);
         Assert.DoesNotContain("-select", commandLine.FixedArguments);
         Assert.Contains("-no-result-error", commandLine.FixedArguments);
-        Assert.Equal("Sample", commandLine.SearchExpression);
-        Assert.EndsWith("-search* Sample", commandLine.ToCommandLine());
+        Assert.Equal("sample", commandLine.SearchExpression);
+        Assert.EndsWith("-search* sample", commandLine.ToCommandLine());
     }
 
     [Fact]
@@ -80,7 +80,7 @@ public class EsArgumentsTests
     [InlineData("ext:pdf \"Annual Report\"")]
     [InlineData("\"Program Files\" | \"Windows Kits\"")]
     [InlineData("\"C:\\Program Files\\App\\a.exe\"")]
-    [InlineData("C:\\Sample\\")]
+    [InlineData("C:\\sample\\")]
     public void Build_appends_the_expression_verbatim_after_search_star(string expression)
     {
         // `-search` removes quotes (upstream es.c); `-search*` consumes the raw tail. The exact
@@ -113,17 +113,17 @@ public class EsResultParserTests
     public void Parse_detects_folders_from_trailing_separator()
     {
         const string json = """
-            [{"filename":"C:\\Sample\\","size":0,"date_modified":"2026-10-19T20:31:29","attributes":16},
-             {"filename":"C:\\Users\\me\\Recent\\Sample.lnk","size":434,"date_modified":"2026-10-19T20:31:33","attributes":32}]
+            [{"filename":"C:\\sample\\","size":0,"date_modified":"2026-10-19T20:31:29","attributes":16},
+             {"filename":"C:\\Users\\me\\Recent\\sample.lnk","size":434,"date_modified":"2026-10-19T20:31:33","attributes":32}]
             """;
 
-        var results = EsResultParser.Parse(Utf8(json), "Sample");
+        var results = EsResultParser.Parse(Utf8(json), "sample");
 
         Assert.Equal(2, results.Count);
         Assert.True(results[0].IsFolder);
-        Assert.Equal(@"C:\Sample", results[0].FullPath);
-        Assert.Equal("Sample", results[0].Name);
-        Assert.Equal(@"D:\", results[0].Directory);
+        Assert.Equal(@"C:\sample", results[0].FullPath);
+        Assert.Equal("sample", results[0].Name);
+        Assert.Equal(@"C:\", results[0].Directory);
         Assert.False(results[1].IsFolder);
         Assert.Equal(434, results[1].Size);
     }
@@ -132,14 +132,14 @@ public class EsResultParserTests
     public void Parse_ranks_exact_folder_match_first()
     {
         const string json = """
-            [{"filename":"C:\\Users\\me\\Recent\\Sample.lnk"},
-             {"filename":"C:\\Sample\\"},
-             {"filename":"D:\\projects\\Sample-old"}]
+            [{"filename":"C:\\Users\\me\\Recent\\sample.lnk"},
+             {"filename":"C:\\sample\\"},
+             {"filename":"D:\\projects\\sample-old"}]
             """;
 
-        var results = EsResultParser.Parse(Utf8(json), "Sample");
+        var results = EsResultParser.Parse(Utf8(json), "sample");
 
-        Assert.Equal(@"C:\Sample", results[0].FullPath);
+        Assert.Equal(@"C:\sample", results[0].FullPath);
     }
 
     [Fact]
@@ -182,23 +182,23 @@ public class ResultRankerTests
     {
         var ranked = ResultRanker.Rank(
             [
-                Item("Samplelong.txt"),
-                Item("Sample-old.txt"),
-                Item("Sample.txt"),
-                Item("Sample"),
+                Item("samplelong.txt"),
+                Item("sample-old.txt"),
+                Item("sample.txt"),
+                Item("sample"),
             ],
-            "Sample");
+            "sample");
 
-        Assert.Equal("Sample", ranked[0].Name);
-        Assert.Equal("Sample.txt", ranked[1].Name);
-        Assert.Equal("Sample-old.txt", ranked[2].Name);
-        Assert.Equal("Samplelong.txt", ranked[3].Name);
+        Assert.Equal("sample", ranked[0].Name);
+        Assert.Equal("sample.txt", ranked[1].Name);
+        Assert.Equal("sample-old.txt", ranked[2].Name);
+        Assert.Equal("samplelong.txt", ranked[3].Name);
     }
 
     [Fact]
     public void Folder_wins_tie_break()
     {
-        var ranked = ResultRanker.Rank([Item("Sample.lnk"), Item("Sample", folder: true)], "Sample");
+        var ranked = ResultRanker.Rank([Item("sample.lnk"), Item("sample", folder: true)], "sample");
 
         Assert.True(ranked[0].IsFolder);
     }
@@ -279,4 +279,3 @@ public class EsDiscoveryTests
         }
     }
 }
-

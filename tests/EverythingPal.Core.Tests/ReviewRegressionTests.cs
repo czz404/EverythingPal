@@ -14,7 +14,7 @@ namespace EverythingPal.Core.Tests;
 public class QueryNormalizerQuotedExpressionTests
 {
     [Theory]
-    [InlineData("\"Sample\"", "Sample")]
+    [InlineData("\"sample\"", "sample")]
     [InlineData("\"Program Files\"", "\"Program Files\"")]
     [InlineData("\"Program Files\" | \"Windows Kits\"", "\"Program Files\" | \"Windows Kits\"")]
     [InlineData("ext:pdf \"Annual Report\"", "ext:pdf \"Annual Report\"")]
@@ -28,7 +28,7 @@ public class QueryNormalizerQuotedExpressionTests
     }
 
     [Theory]
-    [InlineData("\"Sample\"")]
+    [InlineData("\"sample\"")]
     [InlineData("\"Program Files\"")]
     [InlineData("\"Program Files\" | \"Windows Kits\"")]
     [InlineData("ext:pdf \"Annual Report\"")]
@@ -36,7 +36,7 @@ public class QueryNormalizerQuotedExpressionTests
     [InlineData("\"C:\\Sample\\\"")]
     [InlineData("\"C:\\Program Files\\App\\a.exe\"")]
     [InlineData("\"Annual Report\"")]
-    [InlineData("folder:Sample ext:lnk")]
+    [InlineData("folder:sample ext:lnk")]
     [InlineData("want*")]
     public void Normalize_is_idempotent(string input)
     {

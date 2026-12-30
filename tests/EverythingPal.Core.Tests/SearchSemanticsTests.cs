@@ -97,12 +97,12 @@ public class EverythingResultTests
     [Fact]
     public void Normal_file_and_folder_names_are_unchanged()
     {
-        Assert.Equal("Sample.txt", new EverythingResult { FullPath = @"C:\Users\me\Sample.txt" }.Name);
-        Assert.Equal(@"C:\Users\me", new EverythingResult { FullPath = @"C:\Users\me\Sample.txt" }.Directory);
+        Assert.Equal("sample.txt", new EverythingResult { FullPath = @"C:\Users\me\sample.txt" }.Name);
+        Assert.Equal(@"C:\Users\me", new EverythingResult { FullPath = @"C:\Users\me\sample.txt" }.Directory);
 
-        var folder = new EverythingResult { FullPath = @"C:\Sample\", IsFolder = true };
-        Assert.Equal("Sample", folder.Name);
-        Assert.Equal(@"D:\", folder.Directory);
+        var folder = new EverythingResult { FullPath = @"C:\sample\", IsFolder = true };
+        Assert.Equal("sample", folder.Name);
+        Assert.Equal(@"C:\", folder.Directory);
     }
 
     [Fact]

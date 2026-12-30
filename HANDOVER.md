@@ -1,6 +1,6 @@
 # HANDOVER — EverythingPal（已上架 Microsoft Store）
 
-> 给下一个 session 的交接。工作区：`C:\src\EverythingPal`
+> 给下一个 session 的交接。工作区：仓库根目录（`EverythingPal`）。
 > 先读本文件和 `README.md`，再用 `git status` 确认工作区状态。
 >
 > **状态：已发布到 Microsoft Store；Store live 1.0.4.0（2026-12-30 发布；上一版 1.0.3.0）**
@@ -17,12 +17,12 @@
 - **发版结果**：**1.0.4.0 已通过 Microsoft Store 认证并上架（2026-12-30）**。Partner Center 页面显示 **“Congrats! Your product is now updated.” / “Your latest product is now available on Microsoft Store.”**，Store presence 为 **Submission 5**（Last modified on 12/30/2026）。提交记录：Product `9NFD76MCDRJZ`，Submission 5 id `1152921505702889372`，发布设置为认证通过后自动发布（ASAP）。
 - **包**：`artifacts/store-identity-1.0.4/EverythingPal_1.0.4.0_x64_arm64.msixbundle`，**22,391,222 B**，SHA256 `B16817F6FDC47F317731A5D5D948B8F498C789DA6EF33E01E437D977646760D3`，未签名；x64/arm64 msix SHA256 分别 `6D676B24…5E7138C` / `ED765A62…6D172EA3`；Identity `EverythingPal.EverythingPal` / `CN=A00B5A3A-58E9-4107-9446-154AD6F2B65F`，PublisherDisplayName/DisplayName `EverythingPal`。
 - **1.0.4.0 内容**：修复 v1 回退行跨进程独立 ID（`FallbackIdStub`）；冷启动首页回退行同步 pending 标题刷新（并移除多余占位行）；「在资源管理器中显示」改用原始 `/select,"路径"` 参数（Core `ExplorerArguments.SelectFile`）。无能力变更（仍只 `runFullTrust`）。
-- **验证**：Core 测试 **167/167 通过**（进程内 xUnit runner；含 4 个 `ExplorerArguments` 用例）；扩展 Release 构建 0 警告 0 错误；`pack-store.ps1` 验证双架构/身份/未签名/自包含通过；裁剪后的包内 DLL 已确认包含 `FallbackIdStub` 与 `ExplorerArguments`。新包**尚未**在本机 CmdPal/Explorer 做真实 GUI 复验（本轮以 CUA 操作 Partner Center；认证通过后建议真机从 Store 更新后回归）。
+- **验证**：Core 测试 **167/167 通过**（进程内 xUnit runner；含 4 个 `ExplorerArguments` 用例）；扩展 Release 构建 0 警告 0 错误；`pack-store.ps1` 验证双架构/身份/未签名/自包含通过；裁剪后的包内 DLL 已确认包含 `FallbackIdStub` 与 `ExplorerArguments`。新包已在本机从 Store 更新到 1.0.4.0 并完成真实界面验收（见下）。
 - **Partner Center 已在网页更新**：Packages 1.0.4.0 **Validated**（1.0.3.0 由平台自动标记移除）；Store listings 中英 What's new 已写入（状态 Updated）；Submission Options 保持 ASAP；Additional Testing Information 已写入 1.0.4.0 英文测试步骤并提示 Successfully saved。包验证警告仅 `runFullTrust`（沿用既有已批准能力）。
 - **本机 Store 1.0.4.0 实机验收通过（2026-12-30）**：本机已安装 Store 包 **1.0.4.0 x64**（PFN `EverythingPal.EverythingPal_33w78pmn50ga4`），宿主为 PowerToys 0.103.3622.0 / CmdPal 0.14.13621.0；宿主日志确认 `Started extension EverythingPal_1.0.4.0…` / `Loaded 2 command(s)`。真实界面验证（通过 PowerShell UI Automation 操作命令面板及其 WinUI 子窗口）：
-  - 搜索页输入 `Example` 返回 `Example_Meeting.pptx | C:\Sample\Test Folder\Weekly`；右键「在资源管理器中显示」打开标题为「Weekly - 文件资源管理器」的窗口并选中该 pptx（不是“文档”），验证后已关闭该测试窗口。
+  - 搜索页输入一个位于含空格路径的测试文件名，返回对应 pptx 结果；右键「在资源管理器中显示」打开真实所在文件夹并选中该文件（不是“文档”），验证后已关闭该测试窗口。
   - CmdPal 设置 → 扩展 → Everything 搜索：版本显示 1.0.4.0，回退行组件的 `AutomationId` 为稳定 ID **`czz404.everythingpal.fallback.0`**；设置文件里该键已存在且写入成功（此前 Store 1.0.3.0 无该键）。测试时打开了「包含在主要结果中」，**当前保持开启**。
-  - 结束 CmdPal 与扩展进程后冷启动：首次主页查询零匹配 `zzzz_no_such_file_1613` 立即显示回退行「没有匹配结果 · 换个关键词，或检查 Everything 的索引设置。」（扩展日志 `fallback result: NoResults, 0 item(s)`）；随后 `Example` 显示回退行（`Ok, 1 item(s)`），`pptx` 显示「查看更多结果」（`Ok, 2 item(s)`），激活后进入 50 条结果的完整列表页。
+  - 结束 CmdPal 与扩展进程后冷启动：首次主页查询零匹配（使用不存在的测试查询）立即显示回退行「没有匹配结果 · 换个关键词，或检查 Everything 的索引设置。」（扩展日志 `fallback result: NoResults, 0 item(s)`）；随后匹配查询显示回退行（`Ok, 1 item(s)`），多匹配查询显示「查看更多结果」（`Ok, 2 item(s)`），激活后进入 50 条结果的完整列表页。
   - 备注：CUA 的 `listApps` 无法枚举 CmdPal 的 WinUI 3 窗口（内容在 `Microsoft.UI.Content.DesktopChildSiteBridge` 子窗口），本轮用 UI Automation 直接操作；CUA 仅用于 Partner Center 网页操作。验证后命令面板已返回主页并清空搜索框。
 
 ## 2026-12-28 最新状态（PowerToys 0.103 兼容性复核）
@@ -30,7 +30,7 @@
 - **无需紧急重发 Store 1.0.3.0**。本机 PowerToys 0.103.3551.0 / CmdPal 0.14.13551.0 x64（ABI `0.14.261221001`）已正常加载。无头搜索 `readme` 返回 20 条，首页输入 `EverythingPal.Core` 选中回退行按 Enter，完整页保留查询并显示 50 条匹配。
 - **已修复（源码，尚未打包/发布）回退行设置 ID**：Store 1.0.3.0 跨进程读取 `IFallbackCommandItem2` 返回 `E_NOINTERFACE`，宿主设置页实测使用共享动作 ID 或生成值；开发包中的 `.0` 等键不能代表 Store 包。`EverythingPalCommandsProvider` 现已显式实现 `ICommandProvider2.GetApiExtensionStubs()`，在基类返回值后追加仅实现 `IFallbackCommandItem2` 的 `FallbackIdStub`（SDK 0.12 已有接口，无需升级依赖）。隔离 COM 对照中三行均恢复 `.0/.1/.2`；进程内探测示例数 2、默认行 `.Id = czz404.everythingpal.fallback.0`。发版前验证已打包版本的逐行开关、全局显示、排序与旧设置衔接。
 - **已修复（源码，尚未打包/发布）冷启动首次零匹配提示**：根因是宿主只在同步 `UpdateQuery` 返回时看到 `Title` 变化才刷新首页，而本插件只异步改标题，且空标题 fallback 行被过滤；200 ms 阈值仅用于调度慢调用，不是结果有效期。现在 `OnUpdateQuery` 同步给所有行写 pending 标题（`query…`），异步结果/状态再更新同一行；去掉异步路径开头的 `ClearAll`；多行结果不足时调用 `RaiseItemsChanged()` 移除多余空行。Release 构建 0 警告 0 错误；需用 1.0.4 打包版实测冷启动粘贴首个查询（零匹配/有匹配）、快速删改与多行 1/3/5 行。
-- **已修复（源码，尚未打包/发布）「在资源管理器中显示」误开文档**：这是本插件 `RevealInExplorerCommand` 的参数问题，不是 CmdPal 宿主 bug。旧实现用 `ArgumentList` 传整段 `/select,路径`，路径含空格时 .NET 给整段加引号，Explorer 解析失败便退回打开「文档」。现改用原始 `Arguments = "/select,\"路径\""`（Core 纯函数 `ExplorerArguments.SelectFile`），新增 4 个测试用例；Release 构建 0 警告 0 错误，探针输出 `/select,"C:\Sample\Test Folder\Weekly\Example_Meeting.pptx"`。未做真实 Explorer 窗口视觉复验。
+- **已修复（源码，尚未打包/发布）「在资源管理器中显示」误开文档**：这是本插件 `RevealInExplorerCommand` 的参数问题，不是 CmdPal 宿主 bug。旧实现用 `ArgumentList` 传整段 `/select,路径`，路径含空格时 .NET 给整段加引号，Explorer 解析失败便退回打开「文档」。现改用原始 `Arguments = "/select,\"路径\""`（Core 纯函数 `ExplorerArguments.SelectFile`），新增 4 个测试用例；Release 构建 0 警告 0 错误，探针输出 `/select,"C:\Test Folder\file name.pptx"`。未做真实 Explorer 窗口视觉复验。
 - **fallback v2 待 SDK 支持后评估**。NuGet 最高 `0.12.260812002`。0.14 宿主保留 0.12 的 76 个类型，新增 8 个。v2 分区位于全局结果之后，应先评估原先参与全局排序的用户体验、完整快照分页和 0.102 兼容。
 - **发版节奏（用户 2026-12-28 决定，历史）**：当时决定暂缓发版、等积累更多更新内容后再打包（原计划 1.0.4）。**2026-12-30 已发版 1.0.4.0（见上）**。Core 标准 VSTest 仍受本机 `Win32Exception(5)` 限制，2026-12-28 改动前 163/163 曾由进程内 runner 通过。
 - 详见 [0.103 评估报告](docs/research/powertoys-0.103-assessment.md)，含真实界面验证、隔离对照、根因与限制。
@@ -82,7 +82,7 @@
     显示 PowerToys/Everything/es.exe 检测结果、版本、日志路径，可一键打开 Command Palette。
   - **智能匹配（1.0.1.0）**：单 token 查询自动加 `nocase:ignorews:`，`term1` 可匹配 `Term 1`；失败回退原查询；排序忽略空白；高级 Everything 语法原样传递。\n  - **Core 正确性**：空结果不再显示空白列表（`SearchOutcomeMapper`）；盘符根 `D:` 有标题；
     Everything.exe 发现支持自定义安装目录（注册表 App Paths/Uninstall、运行中进程、PATH——本机
-    `C:\Apps\Everything` 已验证）；es.exe 路径按配置缓存。
+    `C:\Program Files\Everything` 已验证）；es.exe 路径按配置缓存。
   - **自包含打包**：`scripts/pack-store.ps1` 用 `dotnet publish --self-contained -p:PublishTrimmed=true`
     产 x64+ARM64 未签名 `.msixbundle`（干净 Store 机器无需装 .NET）。`deploy.ps1` 也改为自包含，
     用于本地签名安装/E2E。
@@ -169,8 +169,8 @@ dotnet test tests\EverythingPal.Core.Tests\EverythingPal.Core.Tests.csproj
 pwsh -File scripts\pack-store.ps1                    # ~20s（冷）/ 8s（热），产 artifacts/store/*.msixbundle
 pwsh -File scripts\verify-build.ps1                  # 独立校验（测试/包/无头搜索），报告 docs/qa/verification.md
 pwsh -File scripts\deploy.ps1 -Configuration Release -RestartCmdPal   # 本机自包含签名安装 + 重启 CmdPal
-pwsh -File scripts\capture-screenshots.ps1 -Mode page -Queries Sample -SelectFirst -Backdrop -Names 01-search-page
-pwsh -File scripts\capture-screenshots.ps1 -Mode home -Queries Sample -SelectFirst -Backdrop -Names 02-home-inline
+pwsh -File scripts\capture-screenshots.ps1 -Mode page -Queries sample -SelectFirst -Backdrop -Names 01-search-page
+pwsh -File scripts\capture-screenshots.ps1 -Mode home -Queries sample -SelectFirst -Backdrop -Names 02-home-inline
 ```
 
 ## 环境 / 沙箱怪癖（本机）
@@ -180,7 +180,7 @@ pwsh -File scripts\capture-screenshots.ps1 -Mode home -Queries Sample -SelectFir
 - PATH 里要手动前置 `C:\Program Files\dotnet`、`C:\Program Files\GitHub CLI`（DSH 继承的是安装前 PATH）。
 - DSH 沙箱：**从 workspace 路径直接跑发布产物时 es.exe 会 `Error 5: Failed to create output file`**
   （临时文件写不进去的沙箱怪癖）；把 self-contained publish 复制到 workspace 之外
-  （例如 `C:\src\EverythingPal-publish`）再跑 `dotnet EverythingPal.dll --search-test readme`
+  （例如 `%TEMP%\EverythingPal-publish`）再跑 `dotnet EverythingPal.dll --search-test readme`
   就正常（本 session 已验证 status Ok）。CmdPal 拉起的已安装扩展不受影响。
 - 非提权 `dotnet test` 的 testhost 会 `Win32Exception(5)`；用
   `Start-Process -Verb RunAs cmd /c "dotnet test ... > log 2>&1"`。

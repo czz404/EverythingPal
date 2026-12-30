@@ -163,7 +163,7 @@ $py = "C:\Users\<you>\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\
 | R7 | 第三方 fallback 默认不进全局结果 | 🟠 中 | 安装后主页默认 **1 行**内联结果需要手动启用该回退命令；用户以为“不工作”；审核也可能误判功能缺失。 | 长描述 + 支持页 + 认证备注 + 首启诊断对话框均说明开启方法（默认 1 行，0–5 可调） |
 | R8 | 多 scale 资源需要 `resources.pri` 才生效 | 🟡 低 | 当前 makeappx 打包不生成 PRI，高 DPI 回退到基名图（功能/认证不受影响） | 可选：packaging 流程加 makepri/MSBuild 打包（见 §1.4）；不影响本次提交 |
 | R9 | 名称含 “Everything” 的商标风险 | 🟡 低 | 描述性使用通常可接受，但第三方商标出现在产品名有被下架/异议风险 | 首选 `Everything Search for Command Palette`；描述与支持页加非官方声明；准备备选名 |
-| R10 | ~~截图展示/隐私~~（已解决，v2） | ✅ 已解决 | QA 已采集并启用 v2（**1920×1080**，统一查询 `program files`）：`01`–`04` + 可选 `05-program-files`；采集记录验证画面不含 `C:\Users\<name>`、`C:\ProgramData`、`C:\Windows\ServiceProfiles` 个人路径；`02` 为默认 1 行。 | 在 Partner Center 上传 `docs/store/screenshots/` 并填 caption；可选加 `05`；旧 1366/`Sample` 套图作废 |
+| R10 | ~~截图展示/隐私~~（已解决，v2） | ✅ 已解决 | QA 已采集并启用 v2（**1920×1080**，统一查询 `program files`）：`01`–`04` + 可选 `05-program-files`；采集记录验证画面不含 `C:\Users\<name>`、`C:\ProgramData`、`C:\Windows\ServiceProfiles` 个人路径；`02` 为默认 1 行。 | 在 Partner Center 上传 `docs/store/screenshots/` 并填 caption；可选加 `05`；旧 1366 个人目录套图作废 |
 | R11 | Partner Center 字段上限未核实 | 🟡 低 | Short description / Product features / 搜索词 / 认证备注长度上限未经 Learn 证实 | 提交时按字段提示删减；文档内所有文案均短于常见上限 |
 | R12 | 详情面板在 CmdPal 0.13.12862 上不渲染（宿主行为） | 🟡 低 | QA v2 采集记录：详情面板即使内置项也不显示（host-side TBD）；listing 已把“详情面板”措辞改为“是否显示取决于 CmdPal 宿主版本” | 提交前保留当前措辞；宿主修复后再更新描述/截图；listing §12 #13 |
 
@@ -204,4 +204,3 @@ $py = "C:\Users\<you>\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\
 - Store 上架后提交 CmdPal 社区 Gallery（`microsoft/CmdPal-Extensions`）→ Lead/用户（发布后）
 
 **复核记录**：图标生成后已检查 16/24/32/48/44/50/150/300/310×150 及 1240×600 预览；文字/商标/隐私表述按当前源码（AppLog、Program、settings key、manifest capabilities = runFullTrust only）核对 2026-10-20。2026-10-20 二次修正：Gallery 可发现性、个人开发者免费注册、主页 fallback 默认 1 行、`unvirtualizedResources` 已移除、公开 URL/截图状态。2026-10-21（1.0.1.0）：智能匹配（`SearchQueryBuilder`/`SearchRetryPolicy`/`ResultRanker` 源码核对）、v2 1920×1080 截图、gallery extension.json。
-

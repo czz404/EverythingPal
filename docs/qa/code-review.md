@@ -122,7 +122,7 @@ admin (identity/version, runFullTrust justification, listing) plus the F5 row-co
   Fix: `src/EverythingPal/Commands/EverythingFallbackItem.cs` — NoResults calls `ShowNoResults(query)`
   (`:109-114`, `:233-241`) and `Clear()` resets the icon (`:243+`).
 - **Default home fallback rows = 1 (new final default).** `docs/store/screenshots/02-home-inline-result.png`
-  intentionally shows exactly ONE inline result (`Sample  D:\`); the setting remains 0–5. The earlier
+  intentionally shows exactly ONE inline result (`sample  D:\`); the setting remains 0–5. The earlier
   3-row screenshot was removed (old default 3).
 - **Matched-query regression check — PASS.** Home screen shows the one configured inline result with a
   real folder icon; page mode still shows 3 real results with real .lnk/.zip icons

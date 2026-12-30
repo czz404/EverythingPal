@@ -12,7 +12,7 @@ public class SearchQueryBuilderTests
     [InlineData("term1", "nocase:ignorews:term1")]
     [InlineData("Term1", "nocase:ignorews:Term1")]
     [InlineData("TERM1", "nocase:ignorews:TERM1")]
-    [InlineData("Sample", "nocase:ignorews:Sample")]
+    [InlineData("sample", "nocase:ignorews:sample")]
     [InlineData("微信", "nocase:ignorews:微信")]
     [InlineData("报告", "nocase:ignorews:报告")]
     [InlineData("foo-bar_baz", "nocase:ignorews:foo-bar_baz")]
@@ -33,16 +33,16 @@ public class SearchQueryBuilderTests
     [InlineData("ext:jpg")]
     [InlineData("folder:Term 1")]
     [InlineData("want*")]
-    [InlineData(@"C:\Sample")]
+    [InlineData(@"C:\sample")]
     [InlineData(@"\downloads")]
     [InlineData("#x41")]
     [InlineData("want|ai")]
-    [InlineData("!Sample")]
-    [InlineData("<Sample>")]
-    [InlineData("\"Sample\"")]
+    [InlineData("!sample")]
+    [InlineData("<sample>")]
+    [InlineData("\"sample\"")]
     [InlineData("want?")]
-    [InlineData("(Sample)")]
-    [InlineData("[Sample]")]
+    [InlineData("(sample)")]
+    [InlineData("[sample]")]
     [InlineData("a&b")]
     [InlineData("~a")]
     public void Build_keeps_advanced_or_non_plain_queries_untouched(string query)
@@ -99,7 +99,7 @@ public class SearchRetryPolicyTests
     [Fact]
     public void ShouldRetry_is_false_when_the_fuzzy_run_has_results()
     {
-        var fuzzy = Outcome(SearchStatus.Ok, @"C:\Sample\Term 1");
+        var fuzzy = Outcome(SearchStatus.Ok, @"C:\sample\Term 1");
 
         Assert.False(SearchRetryPolicy.ShouldRetry(fuzzy, "nocase:ignorews:term1", "term1"));
     }
@@ -129,7 +129,7 @@ public class SearchRetryPolicyTests
     public void Select_prefers_the_original_query_results()
     {
         var fuzzy = Outcome(SearchStatus.NoResults);
-        var original = Outcome(SearchStatus.Ok, @"C:\Sample\Term 1");
+        var original = Outcome(SearchStatus.Ok, @"C:\sample\Term 1");
 
         var selected = SearchRetryPolicy.Select(fuzzy, original);
 
@@ -172,7 +172,7 @@ public class SearchRetryPolicyTests
     public void Select_falls_back_to_fuzzy_results_if_the_original_is_empty()
     {
         // Defensive: Search only retries when the fuzzy run was empty, but the policy stays safe.
-        var fuzzy = Outcome(SearchStatus.Ok, @"C:\Sample");
+        var fuzzy = Outcome(SearchStatus.Ok, @"C:\sample");
 
         var selected = SearchRetryPolicy.Select(fuzzy, Outcome(SearchStatus.NoResults));
 

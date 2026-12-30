@@ -21,7 +21,7 @@ public class Program
         AppLog.Write($"Main entry. mode={GetLaunchMode(args)}");
 
         // Development helper: exercise the es.exe search path without the Command Palette UI.
-        // Usage: EverythingPal.exe --search-test "Sample"  (headless; prints to stdout)
+        // Usage: EverythingPal.exe --search-test "sample"  (headless; prints to stdout)
         if (args.Length > 0 && args[0] == "--search-test")
         {
             var query = args.Length > 1 ? args[1] : string.Empty;

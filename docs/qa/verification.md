@@ -72,13 +72,13 @@ Publish sizes (self-contained, before MSIX compression): x64 25.31 MB; arm64 26.
 
 ## Headless smoke test
 
-Packaged payload copied from `C:\src\EverythingPal\artifacts\qa\store\layout-x64` to `%USERPROFILE%\AppData\Local\Temp\everythingpal-qa-smoke\payload-x64` and executed as `dotnet EverythingPal.dll --search-test <query>`.
+Packaged payload copied from `C:\src\EverythingPal\artifacts\qa\store\layout-x64` to `%LOCALAPPDATA%\Temp\everythingpal-qa-smoke\payload-x64` and executed as `dotnet EverythingPal.dll --search-test <query>`.
 
 Positive case - query `readme`: exit code 0, status **Ok**, 20 FILE/DIR line(s).
 
 ```text
 status: Ok
-DIR  %USERPROFILE%\AppData\Local\Programs\Microsoft VS Code\6d62b1d5da\resources\app\extensions\ms-vscode.js-debug\resources\readme
+DIR  %LOCALAPPDATA%\Programs\Microsoft VS Code\6d62b1d5da\resources\app\extensions\ms-vscode.js-debug\resources\readme
 FILE C:\Program Files\Git\mingw64\lib\tk8.6\demos\README
 FILE C:\Program Files\Git\mingw64\lib\tk8.6\images\README
 FILE C:\Program Files\Git\mingw64\share\doc\xz\README
@@ -86,9 +86,9 @@ FILE C:\Program Files\Git\mingw64\share\licenses\gcc-libs\README
 FILE C:\Program Files\Git\mingw64\share\licenses\libiconv\README
 FILE %USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\tcl\tk8.6\demos\README
 FILE %USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\tcl\tk8.6\images\README
-FILE %USERPROFILE%\AppData\Local\Microsoft\Edge\User Data\Default\README
-FILE %USERPROFILE%\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView\Default\README
-FILE %USERPROFILE%\AppData\Local\Packages\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\LocalState\EBWebView\Default\README
+FILE %LOCALAPPDATA%\Microsoft\Edge\User Data\Default\README
+FILE %LOCALAPPDATA%\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView\Default\README
+FILE %LOCALAPPDATA%\Packages\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\LocalState\EBWebView\Default\README
 ```
 
 No-results case - query `everythingpal-qa-no-such-file-4f3a9c1e7b`: exit code 0, status **NoResults**, 0 result line(s).
@@ -129,7 +129,7 @@ status: NoResults
 ### SMOKE-01 - PASS
 
 - status: Ok
-- DIR  %USERPROFILE%\AppData\Local\Programs\Microsoft VS Code\6d62b1d5da\resources\app\extensions\ms-vscode.js-debug\resources\readme
+- DIR  %LOCALAPPDATA%\Programs\Microsoft VS Code\6d62b1d5da\resources\app\extensions\ms-vscode.js-debug\resources\readme
 - FILE C:\Program Files\Git\mingw64\lib\tk8.6\demos\README
 - FILE C:\Program Files\Git\mingw64\lib\tk8.6\images\README
 - FILE C:\Program Files\Git\mingw64\share\doc\xz\README
@@ -258,7 +258,7 @@ pwsh -File scripts/verify-build.ps1 -Architectures x64 -SkipTests
       "status": "Ok",
       "resultCount": 20,
       "sample": [
-        "DIR  %USERPROFILE%\\AppData\\Local\\Programs\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\extensions\\ms-vscode.js-debug\\resources\\readme",
+        "DIR  %LOCALAPPDATA%\\Programs\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\extensions\\ms-vscode.js-debug\\resources\\readme",
         "FILE C:\\Program Files\\Git\\mingw64\\lib\\tk8.6\\demos\\README",
         "FILE C:\\Program Files\\Git\\mingw64\\lib\\tk8.6\\images\\README",
         "FILE C:\\Program Files\\Git\\mingw64\\share\\doc\\xz\\README",
@@ -490,7 +490,7 @@ pwsh -File scripts/verify-build.ps1 -Architectures x64 -SkipTests
       "detail": "query 'readme' -> status Ok, 20 real result(s) from the packaged layout-x64 (exact MSIX payload) payload",
       "evidence": [
         "status: Ok",
-        "DIR  %USERPROFILE%\\AppData\\Local\\Programs\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\extensions\\ms-vscode.js-debug\\resources\\readme",
+        "DIR  %LOCALAPPDATA%\\Programs\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\extensions\\ms-vscode.js-debug\\resources\\readme",
         "FILE C:\\Program Files\\Git\\mingw64\\lib\\tk8.6\\demos\\README",
         "FILE C:\\Program Files\\Git\\mingw64\\lib\\tk8.6\\images\\README",
         "FILE C:\\Program Files\\Git\\mingw64\\share\\doc\\xz\\README",
@@ -573,7 +573,7 @@ for `runFullTrust` remains.
 
 ## Final Store screenshots (docs/store/screenshots/) — ACTIVE, approved v2 set
 
-The approved set is the universal-query (`program files`) 1920x1080 set; the earlier 1366x768 `Sample`
+The approved set is the universal-query (`program files`) 1920x1080 set; the earlier 1366x768 `sample`
 set was replaced on 2026-10-21.
 
 | File | Dimensions | Size | SHA256 (prefix) | Notes |

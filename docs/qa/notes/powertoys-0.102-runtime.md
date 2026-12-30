@@ -74,7 +74,7 @@ PE machine=0x8664 (x64)  CLR header RVA=0x00000000  (无 CLR 头 = native, 无�
 ## 3. 运行时日志（更新后）
 
 ### 3.1 CmdPal 主日志
-`%USERPROFILE%\AppData\Local\Microsoft\PowerToys\CmdPal\Logs\0.102.2933.0\Log_2026-10-22.log`
+`%LOCALAPPDATA%\Microsoft\PowerToys\CmdPal\Logs\0.102.2933.0\Log_2026-10-22.log`
 （注意日志目录名 = PowerToys 版本 0.102.2933.0；16:55:21 启动时删除了旧目录 `Logs\0.102.2862.0`。）
 
 ```
@@ -82,7 +82,7 @@ PE machine=0x8664 (x64)  CLR header RVA=0x00000000  (无 CLR 头 = native, 无�
 [16:55:21.899] Hello World! Command Palette is starting.
   App version: 0.13.12934.0   Packaging flavor: Packaged   Is elevated: no
   OS version: Microsoft Windows 10.0.28000   Framework: .NET 10.0.11
-  Config directory: %USERPROFILE%\AppData\Local\Packages\Microsoft.CommandPalette_8wekyb3d8bbwe\LocalState
+  Config directory: %LOCALAPPDATA%\Packages\Microsoft.CommandPalette_8wekyb3d8bbwe\LocalState
 [16:55:25.512] Started extension Microsoft.PowerToys.SparseApp_0.102.2933.0_neutral__8wekyb3d8bbwe in 357 ms
 [16:55:25.581] Started extension EverythingPal.EverythingPal_1.0.2.0_x64__33w78pmn50ga4 in 426 ms
 [16:55:25.683] WinRTExtensionService: Started 2 extension(s) in 528 ms
@@ -99,7 +99,7 @@ PE machine=0x8664 (x64)  CLR header RVA=0x00000000  (无 CLR 头 = native, 无�
 - 另外两个 988 B 的 GUID 前缀日志（`75bdb150...` 17:06:33、`98cfd5d9...` 17:14:14）只有启动头 24 行、没有 provider/扩展加载记录：属于第二实例/交接式启动，未见错误。
 
 ### 3.2 扩展日志
-`%USERPROFILE%\AppData\Local\EverythingPal\Logs\extension.log`（407 行，最后写入 17:16:06）
+`%LOCALAPPDATA%\EverythingPal\Logs\extension.log`（407 行，最后写入 17:16:06）
 
 ```
 2026-10-22 16:55:25.278 [pid 17656] Main entry. args=[-RegisterProcessAsComServer | -Embedding]
@@ -129,7 +129,7 @@ PE machine=0x8664 (x64)  CLR header RVA=0x00000000  (无 CLR 头 = native, 无�
 - 包根目录存在，`AppxManifest.xml` Identity：`Name="EverythingPal.EverythingPal" Publisher="CN=A00B5A3A-..." Version="1.0.2.0" ProcessorArchitecture="x64"`；Stack 版 PFN = **`EverythingPal.EverythingPal_33w78pmn50ga4`**。
 - 清单含：`windows.comServer`（ExeServer `EverythingPal.exe -RegisterProcessAsComServer`，ClassId `a2b723c3-d9d7-4a91-941f-2314f448299d`）+ `windows.appExtension Name=com.microsoft.commandpalette`（`CmdPalProvider/CreateInstance`、`SupportedInterfaces/Commands`）。
 - 载荷：`Tools\es.exe` 262,824 B，FileVersion **1.1.1.39**；`EverythingPal.dll` AssemblyVersion 1.0.0.0 / Informational `1.0.0+34645dc5...`（包版本 1.0.2.0，程序集版本 1.0.0.0，属项目既有约定）。
-- CmdPal 设置（只读）`%USERPROFILE%\AppData\Local\Packages\Microsoft.CommandPalette_8wekyb3d8bbwe\LocalState\settings.json`（23,233 B，10-22 17:17:01）：
+- CmdPal 设置（只读）`%LOCALAPPDATA%\Packages\Microsoft.CommandPalette_8wekyb3d8bbwe\LocalState\settings.json`（23,233 B，10-22 17:17:01）：
   - `ProviderSettings["EverythingPal.EverythingPal_33w78pmn50ga4!App!ID"]`：`IsEnabled=true`、`SearchWeight=Normal`，有 6 个 fallback 条目 + `czz404.everythingpal.fallback`，`PinnedCommandIds=[]`。
   - `Aliases["e "]` -> `CommandId: EverythingPal.EverythingPal_33w78pmn50ga4!App!ID16904776974876113808`。
   - `FallbackRanks` 43 项中含 `EverythingPal.EverythingPal_33w78pmn50ga4!App!ID8365361634605052759`（fallback 设置参与持久化，与 #50047 的按 ID 持久化模型一致）。
@@ -161,8 +161,8 @@ dotnet EverythingPal.dll --search-test readme
 
 结果：
 - 首次运行：`exit code: 0`，`status: QueryFailed`，`error: es.exe exited with 7: Error 7: Unable to send IPC message or bad IPC reply.`
-  - 原因排查：包内 `Tools\es.exe -version` 正常（exit 0，`1.1.1.39`）；Everything **服务**在跑（`sc.exe qc Everything` -> `"C:\Apps\Everything\Everything.exe" -svc`，StartType AUTO，状态 Running），但 **Everything GUI 客户端未运行**（只开服务时 es.exe IPC 返回 7）。属文档中已知环境限制，不是沙箱或宿主问题。
-- 为完成链路验证，临时启动 `C:\Apps\Everything\Everything.exe`（Everything 1.5.0.1423b x64，pid 10332，`-minimized`），重跑同一命令：
+  - 原因排查：包内 `Tools\es.exe -version` 正常（exit 0，`1.1.1.39`）；Everything **服务**在跑（`sc.exe qc Everything` -> `"C:\Program Files\Everything\Everything.exe" -svc`，StartType AUTO，状态 Running），但 **Everything GUI 客户端未运行**（只开服务时 es.exe IPC 返回 7）。属文档中已知环境限制，不是沙箱或宿主问题。
+- 为完成链路验证，临时启动 `C:\Program Files\Everything\Everything.exe`（Everything 1.5.0.1423b x64，pid 10332，`-minimized`），重跑同一命令：
   - `exit code: 0`，`status: Ok`，输出包含 `DIR/FILE` 真实命中（例如 `FILE C:\Program Files\Git\mingw64\lib\tk8.6\demos\README`、`FILE C:\Windows\System32\drivers\gmreadme.txt` 等）。
   - 验证后已 `Stop-Process` 停止该 pid（启动前确认它未运行，结束后恢复原状）。
 - 结论：EverythingPal 的 Everything/es.exe 搜索链路在新宿主环境下正常工作。
@@ -189,9 +189,9 @@ Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\
   Where-Object PSChildName -match 'EverythingPal'    # -> ..._1.0.2.0_x64__33w78pmn50ga4
 
 # 日志
-Get-Content '%USERPROFILE%\AppData\Local\Microsoft\PowerToys\CmdPal\Logs\0.102.2933.0\Log_2026-10-22.log' -Raw
-Get-Content '%USERPROFILE%\AppData\Local\EverythingPal\Logs\extension.log' -Tail 60
-Select-String -Path '%USERPROFILE%\AppData\Local\EverythingPal\Logs\extension.log' -Pattern 'error|exception|fail|warn'
+Get-Content '%LOCALAPPDATA%\Microsoft\PowerToys\CmdPal\Logs\0.102.2933.0\Log_2026-10-22.log' -Raw
+Get-Content '%LOCALAPPDATA%\EverythingPal\Logs\extension.log' -Tail 60
+Select-String -Path '%LOCALAPPDATA%\EverythingPal\Logs\extension.log' -Pattern 'error|exception|fail|warn'
 
 # winmd 差异（ASCII 元数据名集合求差）
 # 宿主 winmd 独有 -> IDetails2 / IFormContent2 / SubmitAction / actionId；SDK 0.12 无缺失

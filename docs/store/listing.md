@@ -229,7 +229,7 @@ Privacy: see the privacy policy link on the Store listing (this app does not col
 
 要求（已核实）：至少 1 张、最多 10 张桌面截图；`.png`，横向或纵向，≤50 MB；桌面要求 **≥1366×768**（支持 4K）；每张可加 ≤200 字符说明文字。建议提供 4–6 张。截图里的产品文案如果是中文，提交 zh-CN 列表；en-US 列表需要单独上传一份（可同图，说明文字用英文）。UI 已支持中/英双语，若时间允许可为 en-US 列表补拍英文 UI 截图（非必须）。
 
-> **当前截图集（v2，已启用）**：**1920×1080**（高于 Store 最低要求），统一查询 `program files`（通用、与机器无关、不含个人路径）；`docs/store/screenshots/` 就是提交用最终图（QA 采集、Lead approved 2026-10-21）。旧的 1366×768 / `Sample` 套图已作废。
+> **当前截图集（v2，已启用）**：**1920×1080**（高于 Store 最低要求），统一查询 `program files`（通用、与机器无关、不含个人路径）；`docs/store/screenshots/` 就是提交用最终图（QA 采集、Lead approved 2026-10-21）。旧的 1366×768 个人目录套图已作废。
 
 | # | 画面（文件） | 中文说明（≤200 字符） | English caption |
 | --- | --- | --- | --- |
@@ -242,7 +242,7 @@ Privacy: see the privacy policy link on the Store listing (this app does not col
 已采集 v2 截图（QA，2026-10-21，均 **1920×1080**）：`01-search-page.png`、`02-home-inline-result.png`、`03-context-menu.png`、`04-zero-result.png`，可选 `05-program-files.png`（另有同名 `-fullscreen` 2560×1440 参考图）。已启用并位于 `docs/store/screenshots/`；提交用 1920×1080 版本。
 
 拍摄注意：
-- **统一查询 `program files`**：通用、与机器无关；已验证画面不含 `C:\Users\<name>`、`C:\ProgramData`、`C:\Windows\ServiceProfiles` 等个人路径。**不要再用旧的 `Sample` 查询**（会暴露个人目录）。
+- **统一查询 `program files`**：通用、与机器无关；已验证画面不含 `C:\Users\<name>`、`C:\ProgramData`、`C:\Windows\ServiceProfiles` 等个人路径。**不要再用旧的个人目录查询**（会暴露个人目录）。
 - **主页截图按默认 1 行**：`02-home-inline-result.png` 显示单行回退结果（0–5 可调；改行数后 Reload 生效）。
 - 详情面板在 CmdPal 0.13.12862 上不渲染（宿主行为，内置项同样如此），截图说明不承诺详情面板。
 - 使用中性背景（`-Backdrop`）避免桌面隐私入镜；脚本校验 Store 最低 ≥1366×768，v2 目标为 1920×1080。

@@ -12,7 +12,7 @@ namespace EverythingPal.Commands;
 /// actions.
 ///
 /// Everything does not have to be in <c>%ProgramFiles%</c>: 1.5 installs to a user-chosen folder
-/// (this machine uses <c>C:\Apps\Everything</c>) and portable copies live anywhere. The
+/// (this machine uses <c>C:\Program Files\Everything</c>) and portable copies live anywhere. The
 /// Windows-specific probing happens here; the ordered candidate list and the file probing live in
 /// <see cref="EverythingGuiDiscovery"/> (Core) so they are unit-testable. Both call sites share this
 /// single implementation.

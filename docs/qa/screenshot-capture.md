@@ -3,7 +3,7 @@
 **Tool:** `scripts/capture-screenshots.ps1` (QA-owned; never installs/uninstalls packages)
 **Status:** the **active, approved Store set** is in `docs/store/screenshots/` — 5 PNGs at
 **1920×1080** (`program files` universal query), approved by the Lead on 2026-10-21. It replaced the
-earlier 1366×768 `Sample` set; `docs/store/screenshots-v2/` was folded into the active directory and
+earlier 1366×768 `sample` set; `docs/store/screenshots-v2/` was folded into the active directory and
 removed.
 **Captured on:** installed Store-identity package
 `EverythingPal.EverythingPal_1.0.0.0_x64__33w78pmn50ga4` (developer-signed for local capture) in
@@ -64,7 +64,7 @@ targets (same process; its title also contains 命令面板).
 - **`program files`** is present on every Windows PC, the ranker puts `C:\Program Files` /
   `C:\Program Files (x86)` at the top, and the captured rows contain **no `C:\Users\<username>`,
   `C:\ProgramData` or `C:\Windows\ServiceProfiles` paths** (verified by visual inspection). This is
-  why it replaced the machine-specific `Sample` and the noisy `downloads` query (the latter surfaced
+  why it replaced the machine-specific `sample` and the noisy `downloads` query (the latter surfaced
   this machine's ProgramData/cache and user-profile paths).
 - Lower rows of 01/03/05 still contain generic `C:\Windows\WinSxS\…` noise (cosmetic, never personal);
   a future host smart-match update may push it off the visible first screen.

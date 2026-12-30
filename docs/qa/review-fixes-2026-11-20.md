@@ -79,8 +79,8 @@ Core 矩阵（163 个测试中）：
 | 3 | 4 | 3 | true | true |
 
 CmdPal 实测（临时禁用同时安装的 Store 1.0.2.0 扩展以隔离 dev 包，之后已恢复）：
-`Sample` 首页仅 1 行：`Sample  E:\ · 查看更多结果`；回车后打开结果页，页内 4 条：
-`C:\Sample`、`03-home-Sample.png`、`out-ext_lnk_Sample.txt`、`03-home-Sample-fullscreen.png`。
+`sample` 首页仅 1 行：`sample  E:\ · 查看更多结果`；回车后打开结果页，页内 4 条：
+`C:\Sample`、`03-home-sample.png`、`out-ext_lnk_sample.txt`、`03-home-sample-fullscreen.png`。
 截图：`artifacts/qa/review-2026-11-20/ui/05-home-store-disabled.png`（首页）、
 `06-home-fallback-enter.png`（回车后结果页）。
 
@@ -143,7 +143,7 @@ Relevance_ranking_is_only_used_for_the_default_sort
 规范化结果（Core 测试）：
 
 ```text
-"Sample"                              -> Sample
+"sample"                              -> sample
 "Program Files"                       -> "Program Files"
 "Program Files" | "Windows Kits"      -> "Program Files" | "Windows Kits"
 ext:pdf "Annual Report"               -> ext:pdf "Annual Report"
@@ -180,7 +180,7 @@ path:C:\Users\...\ep-review-5 ext:pdf "Annual Report"
 
 ```text
 status: Ok
-FILE %USERPROFILE%\AppData\Local\Temp\ep-review-5\Annual Report.pdf
+FILE %LOCALAPPDATA%\Temp\ep-review-5\Annual Report.pdf
 ```
 
 最终源码构建重新部署后，在 CmdPal 结果页输入 `ext:pdf "Annual Report"` 只显示

@@ -37,7 +37,7 @@
 
 ### 本机实测（2026-11-02）
 
-环境：Windows 11 26H1 build 28000.3231 x64；Everything **1.5.0.1423b**（x64，`C:\Apps\Everything`）；
+环境：Windows 11 26H1 build 28000.3231 x64；Everything **1.5.0.1423b**（x64，`C:\Program Files\Everything`）；
 内置命令行客户端 **ES 1.1.1.39**（`artifacts/es/x64/es.exe`）；测试文件
 `C:\src\EverythingPal\artifacts\qa\pinyin-probe\你好世界测试.txt`（已被 Everything 索引）。
 

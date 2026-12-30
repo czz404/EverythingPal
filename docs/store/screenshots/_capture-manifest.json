@@ -108,10 +108,10 @@
     }
   ],
   "notes": [
-    "Approved v2 set (program files query) replaced the earlier 1366x768 / Sample set on 2026-10-21.",
+    "Approved v2 set (program files query) replaced the earlier 1366x768 personal-folder set on 2026-10-21.",
     "Home fallback default is 1 row; the row shows 'Downloaded Program Files' (generic, ES name-ascending) — not WinSxS noise and no personal path.",
     "04 zero-result: one informative row, no blank/stale rows.",
-    "Smart-match internal evidence (dev 1.0.1.0 build, NOT a Store asset): artifacts/qa/term1-evidence/term1-evidence.png — query 'term1' surfaces 'Term 1  C:\\Sample' first. On the installed Store 1.0.0.0 package the smart-match ordering is not present (regeneration not reproducible, as expected).",
+    "Smart-match internal evidence (dev 1.0.1.0 build, NOT a Store asset): artifacts/qa/term1-evidence/term1-evidence.png — query 'term1' surfaces 'Term 1  C:\\\\Sample' first. On the installed Store 1.0.0.0 package the smart-match ordering is not present (regeneration not reproducible, as expected).",
     "Details pane still absent on CmdPal 0.13.12862 even for built-in items (host-side TBD).",
     "Full-screen references are not Store upload candidates."
   ]

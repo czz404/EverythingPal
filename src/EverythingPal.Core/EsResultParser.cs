@@ -12,7 +12,7 @@ namespace EverythingPal.Core;
 /// Verified output shape (ES 1.1.1.39, columns requested by <see cref="EsArguments"/>):
 /// <code>
 /// [{"filename":"C:\\Sample\\","size":0,"date_modified":"2026-10-19T20:31:29","attributes":16},
-///  {"filename":"C:\\...\\Sample.lnk","size":434,"date_modified":"2026-10-19T20:31:33","attributes":32}]
+///  {"filename":"C:\\...\\sample.lnk","size":434,"date_modified":"2026-10-19T20:31:33","attributes":32}]
 /// </code>
 /// Folders carry a trailing separator in <c>filename</c>; that is the folder detection. Zero
 /// results produce an empty file (not <c>[]</c>). The export file is UTF-8, so CJK names survive

@@ -8,7 +8,7 @@ namespace EverythingPal.Core;
 ///
 /// Verified ES 1.1.1.39 behaviours this guards against:
 ///   * an empty query returns the entire index (33 万条/39 MB here);
-///   * a single quoted token is matched as a quoted term, so `"Sample"` no longer finds the
+///   * a single quoted token is matched as a quoted term, so `"sample"` no longer finds the
 ///     `C:\Sample` folder first (and a quoted absolute path such as `"C:\Program Files\App\a.exe"`
 ///     finds nothing), which is why one copied path / plain token loses its outer quotes;
 ///   * a trailing separator breaks matching: `C:\Sample\` returns 0 results.
@@ -60,7 +60,7 @@ public static class QueryNormalizer
             return TrimTrailingSeparators(inner);
         }
 
-        // Backwards compatibility for the old "Sample" -> Sample behaviour. A quoted phrase with
+        // Backwards compatibility for the old "sample" -> sample behaviour. A quoted phrase with
         // whitespace is deliberately preserved: `"Program Files"` keeps its phrase semantics.
         if (!ContainsWhitespace(inner))
         {

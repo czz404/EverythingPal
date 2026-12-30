@@ -10,7 +10,7 @@ public class ExplorerArgumentsTests
 {
     [Theory]
     [InlineData(@"C:\Users\Me\report.txt", @"/select,""C:\Users\Me\report.txt""")]
-    [InlineData(@"C:\Sample\Test Folder\Weekly\Example_Meeting.pptx", @"/select,""C:\Sample\Test Folder\Weekly\Example_Meeting.pptx""")]
+    [InlineData(@"C:\Test Folder\Example.pptx", @"/select,""C:\Test Folder\Example.pptx""")]
     [InlineData(@"\\server\share\file name.txt", @"/select,""\\server\share\file name.txt""")]
     public void SelectFile_keeps_the_switch_outside_the_path_quotes(string path, string expected)
     {
@@ -20,7 +20,7 @@ public class ExplorerArgumentsTests
     [Fact]
     public void SelectFile_does_not_quote_the_whole_argument_when_the_path_has_spaces()
     {
-        var args = ExplorerArguments.SelectFile(@"C:\Sample\Test Folder\Weekly\file.pptx");
+        var args = ExplorerArguments.SelectFile(@"C:\Test Folder\file.pptx");
 
         Assert.StartsWith("/select,\"", args);
         Assert.EndsWith(".pptx\"", args);

@@ -25,13 +25,13 @@
     touches package installation.
 
 .PARAMETER Queries
-    Search queries to capture, one screenshot pair per query. Default @("Sample"), the query used by
+    Search queries to capture, one screenshot pair per query. Default @("sample"), the query used by
     the Store screenshot shot list (matches the user's Everything index on this machine).
 
 .PARAMETER PreQuery
     Optional query typed BEFORE each capture query (with -PreWaitMs settle) and then replaced. Used to
     capture a state that only makes sense after a previous successful search, e.g. the home-screen
-    zero-result row after a hit (PreQuery=Sample, Queries=zzzqqq).
+    zero-result row after a hit (PreQuery=sample, Queries=zzzqqq).
 
 .PARAMETER Mode
     home  = capture the Command Palette home screen with the EverythingPal inline fallback rows
@@ -112,15 +112,15 @@
 
 .EXAMPLE
     # Capture the extension command page (independent of the fallback toggles), neutral backdrop.
-    pwsh -File scripts/capture-screenshots.ps1 -Mode page -Queries Sample -Backdrop
+    pwsh -File scripts/capture-screenshots.ps1 -Mode page -Queries sample -Backdrop
 
 .EXAMPLE
     # Two shots, the second scrolled down to show the fallback rows (home mode).
-    pwsh -File scripts/capture-screenshots.ps1 -Queries Sample,readme -ScrollDown 2
+    pwsh -File scripts/capture-screenshots.ps1 -Queries sample,readme -ScrollDown 2
 
 .EXAMPLE
     # Final Store captures: neutral backdrop so no personal desktop content appears in the PNG.
-    pwsh -File scripts/capture-screenshots.ps1 -Queries Sample -Backdrop
+    pwsh -File scripts/capture-screenshots.ps1 -Queries sample -Backdrop
 
 .NOTES
     Exit codes: 0 = all requested window captures saved and >= 1366x768; 1 = at least one capture
@@ -138,7 +138,7 @@ param(
     [ValidateSet("home", "page")]
     [string]$Mode = "home",
     [string]$CommandSearchText = "Everything 搜索",
-    [string[]]$Queries = @("Sample"),
+    [string[]]$Queries = @("sample"),
     [string]$PreQuery,
     [int]$PreWaitMs = 8000,
     [string]$OutputDir = "docs/store/screenshots",
