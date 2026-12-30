@@ -35,6 +35,7 @@ See the [PowerToys 0.103 assessment (Chinese)](docs/research/powertoys-0.103-ass
 
 ## To-do
 
+- **Ship the drive-root Explorer fix in the next maintenance release (currently planned as 1.0.6.0):** Store **1.0.5.0** still opens Documents for “Show in File Explorer” on a drive root such as `E:\`. The fix is already on `main` (`ExplorerArguments.OpenFolder` now keeps one trailing separator instead of doubling it), but it is not in the Store 1.0.5.0 package; repackage and submit it in the next update.
 - **Evaluate fallback v2 (after the official SDK ships):** consider migrating home results to `FallbackResultsItem`; weigh its own results section (placed after global results), old-host compatibility, and settings migration.
 - **Optional, lower priority:** evaluate richer details via Adaptive Cards / `IDetails2` and other host features once the SDK supports them.
 
